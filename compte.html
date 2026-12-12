@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BVM Pay — Mon compte</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1026">
+<style>
+  :root{--bg:#0b1026;--bg2:#121a3a;--card:#141c3d;--line:#26305e;--txt:#eef1ff;--muted:#a6afd6;--violet:#8b5cf6;--blue:#3b82f6;--cyan:#22d3ee;--ok:#34d399;--err:#f87171}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 480px at 50% -10%,rgba(139,92,246,.3),transparent 60%),var(--bg);color:var(--txt);min-height:100vh;line-height:1.5}
+  a{color:var(--cyan);text-decoration:none}
+  .top{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:0 auto;padding:18px 20px}
+  .back{color:var(--muted);font-size:15px}
+  .lang{display:flex;gap:2px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer}
+  .lang button.on{background:var(--violet);color:#fff}
+  .wrap{max-width:520px;margin:0 auto;padding:0 20px 50px}
+  .brand{text-align:center;font-weight:800;font-size:26px;margin:6px 0 18px}
+  .brand b{color:var(--violet)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+  h1{font-size:24px;text-align:center;margin-bottom:4px}
+  .sub{color:var(--muted);text-align:center;margin-bottom:18px;font-size:15px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg2);border-radius:12px;padding:4px;margin-bottom:18px}
+  .tabs button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:15px;padding:10px;border-radius:9px;cursor:pointer}
+  .tabs button.on{background:var(--violet);color:#fff}
+  label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+  input{width:100%;background:#0e1430;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;outline:none}
+  input:focus{border-color:var(--violet)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{width:100%;margin-top:18px;border:0;cursor:pointer;font-weight:700;font-size:16px;padding:14px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--violet),var(--blue));box-shadow:0 8px 28px rgba(99,102,241,.4)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--txt)}
+  .msg{margin-top:14px;font-size:14.5px;text-align:center;min-height:20px}
+  .msg.err{color:var(--err)} .msg.ok{color:var(--ok)} .msg.wait{color:var(--muted)}
+  .lnk{display:block;text-align:center;margin-top:14px;font-size:14.5px;background:none;border:0;color:var(--cyan);cursor:pointer;width:100%}
+  .hint{color:var(--muted);font-size:13px;margin-top:6px}
+  .hide{display:none}
+  .who{text-align:center;font-size:18px;margin:14px 0 4px;font-weight:700;word-break:break-all}
+  .note{color:var(--muted);text-align:center;font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="back" href="index.html" data-i="back"></a>
+  <div class="lang"><button data-lang="fr">FR</button><button data-lang="ht">HT</button><button data-lang="en">EN</button></div>
+</div>
+
+<div class="wrap">
+  <div class="brand"><b>BVM</b> Pay</div>
+
+  <!-- DECONNECTE -->
+  <div class="card" id="guest">
+    <div id="vAuth">
+      <h1 id="title" data-i="t_login"></h1>
+      <p class="sub" data-i="sub"></p>
+      <div class="tabs">
+        <button id="tabLogin" class="on" data-i="tab_login"></button>
+        <button id="tabReg" data-i="tab_reg"></button>
+      </div>
+
+      <form id="fLogin" autocomplete="on">
+        <label for="lEmail" data-i="email"></label>
+        <input id="lEmail" type="email" autocomplete="email" required>
+        <label for="lPass" data-i="pass"></label>
+        <input id="lPass" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit" data-i="btn_login"></button>
+        <button class="lnk" type="button" id="goForgot" data-i="forgot"></button>
+      </form>
+
+      <form id="fReg" class="hide" autocomplete="on">
+        <div class="row">
+          <div><label for="rFirst" data-i="first"></label><input id="rFirst" autocomplete="given-name" required></div>
+          <div><label for="rLast" data-i="last"></label><input id="rLast" autocomplete="family-name" required></div>
+        </div>
+        <label for="rEmail" data-i="email"></label>
+        <input id="rEmail" type="email" autocomplete="email" required>
+        <label for="rBirth" data-i="birth"></label>
+        <input id="rBirth" type="date" autocomplete="bday" required>
+        <label for="rAddr" data-i="addr"></label>
+        <input id="rAddr" autocomplete="street-address" required>
+        <label for="rPhone" data-i="phone"></label>
+        <input id="rPhone" type="tel" autocomplete="tel" required>
+        <label for="rPass" data-i="pass"></label>
+        <input id="rPass" type="password" autocomplete="new-password" minlength="10" required>
+        <p class="hint" data-i="pass_hint"></p>
+        <button class="btn" type="submit" data-i="btn_reg"></button>
+      </form>
+    </div>
+
+    <!-- MOT DE PASSE OUBLIE -->
+    <div id="vForgot" class="hide">
+      <h1 data-i="t_forgot"></h1>
+      <p class="sub" data-i="forgot_sub"></p>
+      <form id="fForgot1">
+        <label for="fEmail" data-i="email"></label>
+        <input id="fEmail" type="email" autocomplete="email" required>
+        <button class="btn" type="submit" data-i="btn_code"></button>
+      </form>
+      <form id="fForgot2" class="hide">
+        <label for="fCode" data-i="code"></label>
+        <input id="fCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+        <label for="fNew" data-i="newpass"></label>
+        <input id="fNew" type="password" autocomplete="new-password" minlength="10" required>
+        <p class="hint" data-i="pass_hint"></p>
+        <button class="btn" type="submit" data-i="btn_reset"></button>
+      </form>
+      <button class="lnk" type="button" id="backLogin" data-i="back_login"></button>
+    </div>
+
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- CONNECTE -->
+  <div class="card hide" id="user">
+    <h1 data-i="hello"></h1>
+    <div class="who" id="who"></div>
+    <p class="sub" data-i="logged"></p>
+    <button class="btn ghost" id="logout" data-i="logout"></button>
+    <p class="note" data-i="soon"></p>
+  </div>
+</div>
+
+<script>
+/* ===== Réglages : adresses du serveur (un seul endroit à modifier) ===== */
+var API = "https://bcl-api-1i14.onrender.com";
+var EP = {
+  login:    "/v1/auth/login",
+  register: "/v1/auth/register",
+  forgot:   "/v1/auth/forgot",
+  reset:    "/v1/auth/reset"      /* à vérifier dans routes.py (route de reset_password) */
+};
+
+var T = {
+ fr:{back:"← Accueil",t_login:"Se connecter",sub:"Un seul compte pour toutes les apps BVM Pay.",tab_login:"Connexion",tab_reg:"Créer un compte",
+  email:"E-mail",pass:"Mot de passe",btn_login:"Se connecter",forgot:"Mot de passe oublié ?",
+  first:"Prénom",last:"Nom",birth:"Date de naissance",addr:"Adresse",phone:"Téléphone",pass_hint:"Au moins 10 caractères.",btn_reg:"Créer mon compte",
+  t_forgot:"Mot de passe oublié",forgot_sub:"Nous envoyons un code à 6 chiffres à votre e-mail.",btn_code:"Envoyer le code",
+  code:"Code reçu par e-mail",newpass:"Nouveau mot de passe",btn_reset:"Changer le mot de passe",back_login:"← Retour à la connexion",
+  hello:"Bienvenue",logged:"Vous êtes connecté.",logout:"Se déconnecter",soon:"Bientôt : vos achats et votre Premium ici.",
+  w_wait:"Un instant… (le serveur peut mettre jusqu'à une minute à se réveiller)",
+  e_net:"Impossible de joindre le serveur. Réessayez dans un instant.",e_gen:"Une erreur est survenue.",
+  ok_reg:"Compte créé ! Vous pouvez vous connecter.",ok_code:"Code envoyé. Vérifiez votre e-mail.",ok_reset:"Mot de passe changé. Connectez-vous."},
+ ht:{back:"← Akèy",t_login:"Konekte",sub:"Yon sèl kont pou tout aplikasyon BVM Pay yo.",tab_login:"Konekte",tab_reg:"Kreye yon kont",
+  email:"Imèl",pass:"Modpas",btn_login:"Konekte",forgot:"Ou bliye modpas ou?",
+  first:"Prenom",last:"Non",birth:"Dat nesans",addr:"Adrès",phone:"Telefòn",pass_hint:"Omwen 10 karaktè.",btn_reg:"Kreye kont mwen",
+  t_forgot:"Modpas bliye",forgot_sub:"N ap voye yon kòd 6 chif sou imèl ou.",btn_code:"Voye kòd la",
+  code:"Kòd ou resevwa pa imèl",newpass:"Nouvo modpas",btn_reset:"Chanje modpas la",back_login:"← Tounen nan koneksyon",
+  hello:"Byenveni",logged:"Ou konekte.",logout:"Dekonekte",soon:"Talè: achte ou yo ak Premium ou ap parèt isit la.",
+  w_wait:"Yon moman… (sèvè a ka pran jiska yon minit pou reveye)",
+  e_net:"Pa ka rive sou sèvè a. Eseye ankò talè.",e_gen:"Yon erè rive.",
+  ok_reg:"Kont lan kreye! Ou ka konekte kounya.",ok_code:"Kòd la voye. Gade imèl ou.",ok_reset:"Modpas la chanje. Konekte."},
+ en:{back:"← Home",t_login:"Sign in",sub:"One account for all BVM Pay apps.",tab_login:"Sign in",tab_reg:"Create account",
+  email:"Email",pass:"Password",btn_login:"Sign in",forgot:"Forgot your password?",
+  first:"First name",last:"Last name",birth:"Date of birth",addr:"Address",phone:"Phone",pass_hint:"At least 10 characters.",btn_reg:"Create my account",
+  t_forgot:"Forgot password",forgot_sub:"We email you a 6-digit code.",btn_code:"Send code",
+  code:"Code from your email",newpass:"New password",btn_reset:"Change password",back_login:"← Back to sign in",
+  hello:"Welcome",logged:"You are signed in.",logout:"Sign out",soon:"Soon: your purchases and Premium will show here.",
+  w_wait:"One moment… (the server can take up to a minute to wake up)",
+  e_net:"Can't reach the server. Please try again shortly.",e_gen:"Something went wrong.",
+  ok_reg:"Account created! You can sign in now.",ok_code:"Code sent. Check your email.",ok_reset:"Password changed. Sign in."}
+};
+var lang = "fr";
+function $(id){ return document.getElementById(id); }
+function tr(k){ return (T[lang] && T[lang][k]) || k; }
+
+function setLang(l){
+  if(!T[l]) l = "fr"; lang = l;
+  try{ localStorage.setItem("bvm_lang", l); }catch(e){}
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(function(el){ var k=el.getAttribute("data-i"); if(T[l][k]!==undefined) el.textContent=T[l][k]; });
+  document.querySelectorAll(".lang button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-lang")===l); });
+}
+document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); }); });
+
+function msg(text, cls){ var m=$("msg"); m.textContent=text||""; m.className="msg "+(cls||""); }
+
+/* appel serveur : renvoie {ok, status, data} ; le texte d'erreur du serveur est affiché tel quel (textContent) */
+function call(path, body, btn){
+  if(btn) btn.disabled = true;
+  msg(tr("w_wait"), "wait");
+  return fetch(API + path, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)})
+    .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ return {ok:r.ok, status:r.status, data:d}; }); })
+    .catch(function(){ return {ok:false, status:0, data:{}, net:true}; })
+    .then(function(res){ if(btn) btn.disabled=false; return res; });
+}
+function fail(res){ msg(res.net ? tr("e_net") : (res.data && res.data.error) || tr("e_gen"), "err"); }
+
+/* session : jeton gardé seulement dans cet onglet (sessionStorage), jamais affiché */
+function saveSession(email, token){ try{ sessionStorage.setItem("bvm_s", JSON.stringify({e:email,t:token})); }catch(e){} }
+function getSession(){ try{ return JSON.parse(sessionStorage.getItem("bvm_s")||"null"); }catch(e){ return null; } }
+function clearSession(){ try{ sessionStorage.removeItem("bvm_s"); }catch(e){} }
+function render(){
+  var s = getSession();
+  $("guest").classList.toggle("hide", !!s);
+  $("user").classList.toggle("hide", !s);
+  if(s) $("who").textContent = s.e;
+}
+
+/* onglets connexion / inscription */
+function showTab(which){
+  var login = which==="login";
+  $("fLogin").classList.toggle("hide", !login); $("fReg").classList.toggle("hide", login);
+  $("tabLogin").classList.toggle("on", login); $("tabReg").classList.toggle("on", !login);
+  msg("");
+}
+$("tabLogin").onclick = function(){ showTab("login"); };
+$("tabReg").onclick = function(){ showTab("reg"); };
+$("goForgot").onclick = function(){ $("vAuth").classList.add("hide"); $("vForgot").classList.remove("hide"); $("fForgot1").classList.remove("hide"); $("fForgot2").classList.add("hide"); msg(""); };
+$("backLogin").onclick = function(){ $("vForgot").classList.add("hide"); $("vAuth").classList.remove("hide"); showTab("login"); };
+
+$("fLogin").onsubmit = function(e){
+  e.preventDefault();
+  var email = $("lEmail").value.trim();
+  call(EP.login, {email:email, password:$("lPass").value}, e.target.querySelector(".btn")).then(function(res){
+    if(res.ok && res.data && res.data.token){ saveSession(email, res.data.token); $("lPass").value=""; msg(""); render(); }
+    else fail(res);
+  });
+};
+$("fReg").onsubmit = function(e){
+  e.preventDefault();
+  var email = $("rEmail").value.trim();
+  call(EP.register, {email:email, password:$("rPass").value, first_name:$("rFirst").value.trim(), last_name:$("rLast").value.trim(),
+        birth_date:$("rBirth").value, address:$("rAddr").value.trim(), phone:$("rPhone").value.trim()}, e.target.querySelector(".btn")).then(function(res){
+    if(res.ok){ $("lEmail").value=email; $("rPass").value=""; showTab("login"); msg(tr("ok_reg"), "ok"); }
+    else fail(res);
+  });
+};
+$("fForgot1").onsubmit = function(e){
+  e.preventDefault();
+  call(EP.forgot, {email:$("fEmail").value.trim()}, e.target.querySelector(".btn")).then(function(res){
+    if(res.ok){ $("fForgot1").classList.add("hide"); $("fForgot2").classList.remove("hide"); msg(tr("ok_code"), "ok"); }
+    else fail(res);
+  });
+};
+$("fForgot2").onsubmit = function(e){
+  e.preventDefault();
+  call(EP.reset, {email:$("fEmail").value.trim(), code:$("fCode").value.trim(), password:$("fNew").value}, e.target.querySelector(".btn")).then(function(res){
+    if(res.ok){ $("fNew").value=""; $("fCode").value=""; $("lEmail").value=$("fEmail").value.trim(); $("backLogin").onclick(); msg(tr("ok_reset"), "ok"); }
+    else fail(res);
+  });
+};
+$("logout").onclick = function(){ clearSession(); render(); };
+
+var saved=null; try{ saved=localStorage.getItem("bvm_lang"); }catch(e){}
+var nav=(navigator.language||"fr").slice(0,2).toLowerCase();
+setLang(saved || (T[nav]?nav:"fr"));
+render();
+</script>
+</body>
+</html>
