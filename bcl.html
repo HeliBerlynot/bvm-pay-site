@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCL Downloader — Vidéos, musique et sous-titres | BVM Pay</title>
+<meta name="description" content="BCL Downloader : enregistrez vos vidéos en MP4 et votre musique en MP3, avec sous-titres traduits automatiquement. Version gratuite et Premium.">
+<meta name="theme-color" content="#0b1026">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BCL Downloader — par BVM Pay">
+<meta property="og:description" content="Vidéos en MP4, musique en MP3, sous-titres traduits automatiquement. Gratuit + Premium.">
+<meta property="og:image" content="https://heliberlynot.github.io/bvm-pay-site/bvmpay-poster.jpg">
+<style>
+  :root{
+    --bg:#0b1026; --bg2:#121a3a; --card:#141c3d; --line:#26305e;
+    --txt:#eef1ff; --muted:#a6afd6; --violet:#8b5cf6; --blue:#3b82f6; --cyan:#22d3ee;
+    --ok:#34d399;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(11,16,38,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:800;font-size:20px}
+  .brand b{color:var(--violet)}
+  .bar nav{display:flex;gap:6px;align-items:center}
+  .bar nav a.link{display:none;padding:8px 12px;color:var(--muted);font-size:14px;border-radius:8px}
+  .bar nav a.link:hover{color:var(--txt)}
+  .lang{display:flex;gap:2px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer}
+  .lang button.on{background:var(--violet);color:#fff}
+  @media(min-width:720px){.bar nav a.link{display:inline-block}}
+
+  .hero{text-align:center;padding:52px 0 56px;background:radial-gradient(1000px 500px at 50% -10%,rgba(59,130,246,.35),transparent 60%),var(--bg)}
+  .ic{width:92px;height:92px;border-radius:24px;margin:0 auto 18px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:44px;color:#fff;box-shadow:0 14px 50px rgba(59,130,246,.45)}
+  h1{font-size:clamp(30px,6.4vw,48px);line-height:1.1;font-weight:800;margin-bottom:12px}
+  h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:clamp(16px,2.6vw,19px);max-width:600px;margin:0 auto 22px}
+  .tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+  .tag{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .tag.ok{color:var(--ok);border-color:rgba(52,211,153,.4)}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;padding:14px 24px;border-radius:14px;border:1px solid transparent;cursor:pointer;transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;box-shadow:0 8px 30px rgba(99,102,241,.45)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--txt)}
+  .btn.ghost:hover{border-color:var(--violet)}
+  .small{font-size:13px;color:var(--muted);margin-top:14px;max-width:520px;margin-left:auto;margin-right:auto}
+
+  section{padding:56px 0}
+  .alt{background:var(--bg2)}
+  .kicker{color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+  h2{font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin-bottom:10px}
+  .lead{color:var(--muted);max-width:640px;margin-bottom:28px}
+
+  .grid{display:grid;gap:14px}
+  @media(min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card .e{font-size:28px;margin-bottom:8px}
+  .card h3{font-size:18px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* comparaison */
+  .cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .cmp th,.cmp td{padding:13px 16px;text-align:left;font-size:15px;border-bottom:1px solid var(--line)}
+  .cmp tr:last-child td{border-bottom:0}
+  .cmp th{background:rgba(139,92,246,.18);font-size:14px}
+  .cmp td.y{color:var(--ok);font-weight:700}
+  .cmp td.n{color:var(--muted)}
+
+  /* formules */
+  .plans{display:grid;gap:14px}
+  @media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+  .plan.best{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet),0 14px 40px rgba(139,92,246,.25)}
+  .plan h3{font-size:17px;color:var(--muted);margin-bottom:6px}
+  .price{font-size:36px;font-weight:800}
+  .badge{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#0b1026;background:var(--cyan);border-radius:999px;padding:3px 10px}
+
+  /* captures (cachées tant qu'il n'y a pas d'images) */
+  #shots{display:none}
+  .shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+  .shots img{height:420px;border-radius:18px;border:1px solid var(--line);scroll-snap-align:start;flex:none;background:var(--card)}
+
+  .steps{counter-reset:s;display:grid;gap:12px}
+  .steps div{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
+  .steps div::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+  .steps p{color:var(--muted)}
+  .steps strong{color:var(--txt)}
+
+  .final{text-align:center;background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(59,130,246,.14));border:1px solid var(--line);border-radius:24px;padding:36px 22px}
+  .final p{color:var(--muted);max-width:520px;margin:0 auto 20px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+  footer a{color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><b>BVM</b> Pay</a>
+    <nav>
+      <a class="link" href="index.html" data-i="nav_home"></a>
+      <a class="link" href="#premium" data-i="nav_prem"></a>
+      <a class="link" href="compte.html" data-i="nav_acc"></a>
+      <div class="lang" role="group" aria-label="Langue">
+        <button data-lang="fr">FR</button>
+        <button data-lang="ht">HT</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="ic">⬇</div>
+      <h1><span>BCL</span> Downloader</h1>
+      <p class="sub" data-i="sub"></p>
+      <div class="tags"><span class="tag ok" data-i="tag_ver"></span><span class="tag">Android 7.0+</span><span class="tag" data-i="tag_free"></span></div>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/HeliBerlynot/BCL-Downloader-releases/releases/latest/download/app-arm64-v8a-release.apk" data-i="dl_new"></a>
+        <a class="btn ghost" href="https://github.com/HeliBerlynot/BCL-Downloader-releases/releases/latest/download/app-armeabi-v7a-release.apk" data-i="dl_old"></a>
+      </div>
+      <p class="small" data-i="dl_note"></p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker" data-i="f_k"></div>
+      <h2 data-i="f_h"></h2>
+      <p class="lead" data-i="f_p"></p>
+      <div class="grid c3">
+        <div class="card"><div class="e">🎬</div><h3 data-i="c1t"></h3><p data-i="c1"></p></div>
+        <div class="card"><div class="e">🎵</div><h3 data-i="c2t"></h3><p data-i="c2"></p></div>
+        <div class="card"><div class="e">💬</div><h3 data-i="c3t"></h3><p data-i="c3"></p></div>
+        <div class="card"><div class="e">🎙️</div><h3 data-i="c4t"></h3><p data-i="c4"></p></div>
+        <div class="card"><div class="e">📊</div><h3 data-i="c5t"></h3><p data-i="c5"></p></div>
+        <div class="card"><div class="e">🌍</div><h3 data-i="c6t"></h3><p data-i="c6"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shots">
+    <div class="wrap">
+      <div class="kicker" data-i="sh_k"></div>
+      <h2 data-i="sh_h"></h2>
+      <div class="shots" id="shotlist"></div>
+    </div>
+  </section>
+
+  <section id="premium" class="alt">
+    <div class="wrap">
+      <div class="kicker">Premium</div>
+      <h2 data-i="p_h"></h2>
+      <p class="lead" data-i="p_p"></p>
+
+      <table class="cmp">
+        <tr><th></th><th data-i="th_free"></th><th>Premium</th></tr>
+        <tr><td data-i="r1"></td><td class="n">720p</td><td class="y">1080p + 4K</td></tr>
+        <tr><td data-i="r2"></td><td class="n" data-i="r2f"></td><td class="y" data-i="r2p"></td></tr>
+        <tr><td data-i="r3"></td><td class="n" data-i="r3f"></td><td class="y" data-i="r3p"></td></tr>
+        <tr><td data-i="r4"></td><td class="n">—</td><td class="y">✓</td></tr>
+      </table>
+
+      <h2 style="margin:40px 0 14px;font-size:22px" data-i="pl_h"></h2>
+      <div class="plans">
+        <div class="plan"><h3 data-i="w"></h3><div class="price">$1.99</div></div>
+        <div class="plan"><h3 data-i="m"></h3><div class="price">$4.99</div></div>
+        <div class="plan best"><h3 data-i="y"></h3><div class="price">$39.99</div><span class="badge">-33 %</span></div>
+      </div>
+      <p class="small" style="margin-top:16px;text-align:center" data-i="pay_note"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker" data-i="in_k"></div>
+      <h2 data-i="in_h" style="margin-bottom:22px"></h2>
+      <div class="steps">
+        <div><p><strong data-i="s1t"></strong><br><span data-i="s1"></span></p></div>
+        <div><p><strong data-i="s2t"></strong><br><span data-i="s2"></span></p></div>
+        <div><p><strong data-i="s3t"></strong><br><span data-i="s3"></span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="final">
+        <div class="kicker" data-i="acc_k"></div>
+        <h2 data-i="acc_h"></h2>
+        <p data-i="acc_p"></p>
+        <a class="btn primary" href="compte.html" data-i="acc_btn"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="y"></span> BVM Pay · <span data-i="foot"></span></p>
+    <p style="margin-top:6px"><a href="index.html" data-i="back"></a></p>
+    <p style="margin-top:6px"><a href="confidentialite.html" data-i="priv"></a> · <a href="conditions.html" data-i="terms"></a></p>
+  </div>
+</footer>
+
+<script>
+var T = {
+  fr:{
+    nav_home:"Accueil", nav_prem:"Premium", nav_acc:"Mon compte",
+    sub:"Enregistrez vos vidéos en MP4 et votre musique en MP3, avec des sous-titres traduits automatiquement.",
+    tag_ver:"Version 1.8", tag_free:"Gratuit + Premium",
+    dl_new:"⬇ Télécharger (téléphones récents)", dl_old:"Anciens téléphones",
+    dl_note:"Prenez la version « récents » (arm64). Si Android répond « Application non installée », prenez « Anciens téléphones » (armv7).",
+    f_k:"Fonctions", f_h:"Tout ce qu'il faut, rien de compliqué",
+    f_p:"Partagez un lien depuis votre application préférée vers BCL, il s'occupe du reste.",
+    c1t:"Vidéos MP4", c1:"Enregistrez vos vidéos sur le téléphone, en gratuit jusqu'à 720p.",
+    c2t:"Musique MP3 / M4A", c2:"Gardez seulement le son, pour l'écouter où vous voulez.",
+    c3t:"Sous-titres traduits", c3:"Les sous-titres sont traduits automatiquement dans votre langue.",
+    c4t:"Doublage vocal", c4:"Avec Premium, ajoutez un doublage vocal à vos vidéos.",
+    c5t:"Suivi dans la notification", c5:"La progression s'affiche dans la notification pendant le téléchargement.",
+    c6t:"FR · HT · EN", c6:"L'application est disponible en français, créole haïtien et anglais.",
+    sh_k:"Aperçu", sh_h:"L'application en images",
+    p_h:"Passez à Premium", p_p:"La version gratuite fait déjà beaucoup. Premium enlève les limites.",
+    th_free:"Gratuit", r1:"Qualité vidéo", r2:"Téléchargements", r2f:"5 par jour", r2p:"Illimités",
+    r3:"Publicités", r3f:"Oui", r3p:"Aucune", r4:"Doublage vocal",
+    pl_h:"Choisissez votre formule", w:"Semaine", m:"Mois", y:"Année",
+    pay_note:"Le paiement se fait depuis l'application (PayPal, NatCash ou carte). Votre Premium s'active après confirmation par notre serveur.",
+    in_k:"Installation", in_h:"Installer en 3 étapes",
+    s1t:"Téléchargez l'APK", s1:"Touchez le bouton « Télécharger » en haut de cette page.",
+    s2t:"Ouvrez le fichier", s2:"Depuis la notification ou le dossier Téléchargements. Autorisez l'installation si Android le demande.",
+    s3t:"Lancez BCL", s3:"Partagez un lien vers BCL ou collez-le dans l'application, et c'est parti.",
+    acc_k:"Compte", acc_h:"Un compte BVM Pay pour retrouver votre Premium",
+    acc_p:"Connectez-vous avec le même e-mail et mot de passe sur le site et dans l'application.",
+    acc_btn:"Se connecter / Créer un compte",
+    priv:"Confidentialité", terms:"Conditions",
+    foot:"Tous droits réservés.", back:"← Retour à l'accueil BVM Pay"
+  },
+  ht:{
+    nav_home:"Akèy", nav_prem:"Premium", nav_acc:"Kont mwen",
+    sub:"Anrejistre videyo w yo an MP4 ak mizik ou an MP3, ak soutit tradui otomatikman.",
+    tag_ver:"Vèsyon 1.8", tag_free:"Gratis + Premium",
+    dl_new:"⬇ Telechaje (telefòn resan)", dl_old:"Ansyen telefòn",
+    dl_note:"Pran vèsyon « resan » an (arm64). Si Android di « Application non installée », pran « Ansyen telefòn » (armv7).",
+    f_k:"Fonksyon", f_h:"Tout sa ou bezwen, san konplikasyon",
+    f_p:"Pataje yon lyen depi aplikasyon ou pi renmen an nan BCL, li okipe rès la.",
+    c1t:"Videyo MP4", c1:"Anrejistre videyo w yo sou telefòn nan, gratis jiska 720p.",
+    c2t:"Mizik MP3 / M4A", c2:"Kenbe sèlman son an, pou w tande l kote w vle.",
+    c3t:"Soutit tradui", c3:"Soutit yo tradui otomatikman nan lang ou.",
+    c4t:"Doublaj vwa", c4:"Ak Premium, ajoute yon doublaj vwa sou videyo w yo.",
+    c5t:"Swivi nan notifikasyon", c5:"Pwogrè a parèt nan notifikasyon an pandan telechajman an.",
+    c6t:"FR · HT · EN", c6:"Aplikasyon an disponib an fransè, kreyòl ayisyen ak anglè.",
+    sh_k:"Apèsi", sh_h:"Aplikasyon an an imaj",
+    p_h:"Pase an Premium", p_p:"Vèsyon gratis la fè anpil bagay deja. Premium retire limit yo.",
+    th_free:"Gratis", r1:"Kalite videyo", r2:"Telechajman", r2f:"5 pa jou", r2p:"San limit",
+    r3:"Piblisite", r3f:"Wi", r3p:"Okenn", r4:"Doublaj vwa",
+    pl_h:"Chwazi fòmil ou", w:"Semèn", m:"Mwa", y:"Ane",
+    pay_note:"Ou peye nan aplikasyon an (PayPal, NatCash oswa kat). Premium ou aktive apre sèvè nou an konfime peman an.",
+    in_k:"Enstalasyon", in_h:"Enstale an 3 etap",
+    s1t:"Telechaje APK a", s1:"Peze bouton « Telechaje » anwo paj sa a.",
+    s2t:"Ouvri fichye a", s2:"Depi notifikasyon an oswa dosye Téléchargements. Otorize enstalasyon an si Android mande l.",
+    s3t:"Lanse BCL", s3:"Pataje yon lyen nan BCL oswa kole l nan aplikasyon an, epi ale.",
+    acc_k:"Kont", acc_h:"Yon kont BVM Pay pou jwenn Premium ou",
+    acc_p:"Konekte ak menm e-mail ak modpas sou sit la ak nan aplikasyon an.",
+    acc_btn:"Konekte / Kreye yon kont",
+    priv:"Konfidansyalite", terms:"Kondisyon",
+    foot:"Tout dwa rezève.", back:"← Tounen nan akèy BVM Pay"
+  },
+  en:{
+    nav_home:"Home", nav_prem:"Premium", nav_acc:"My account",
+    sub:"Save your videos as MP4 and your music as MP3, with automatically translated subtitles.",
+    tag_ver:"Version 1.8", tag_free:"Free + Premium",
+    dl_new:"⬇ Download (recent phones)", dl_old:"Older phones",
+    dl_note:"Take the “recent” version (arm64). If Android says “App not installed”, take “Older phones” (armv7).",
+    f_k:"Features", f_h:"Everything you need, nothing complicated",
+    f_p:"Share a link from your favorite app to BCL and it does the rest.",
+    c1t:"MP4 videos", c1:"Save videos on your phone, free up to 720p.",
+    c2t:"MP3 / M4A music", c2:"Keep only the audio, to listen wherever you want.",
+    c3t:"Translated subtitles", c3:"Subtitles are translated automatically into your language.",
+    c4t:"Voice dubbing", c4:"With Premium, add voice dubbing to your videos.",
+    c5t:"Notification tracking", c5:"Progress shows in the notification while downloading.",
+    c6t:"FR · HT · EN", c6:"The app is available in French, Haitian Creole and English.",
+    sh_k:"Preview", sh_h:"The app in pictures",
+    p_h:"Go Premium", p_p:"The free version already does a lot. Premium removes the limits.",
+    th_free:"Free", r1:"Video quality", r2:"Downloads", r2f:"5 per day", r2p:"Unlimited",
+    r3:"Ads", r3f:"Yes", r3p:"None", r4:"Voice dubbing",
+    pl_h:"Choose your plan", w:"Week", m:"Month", y:"Year",
+    pay_note:"You pay from the app (PayPal, NatCash or card). Your Premium activates after our server confirms the payment.",
+    in_k:"Installation", in_h:"Install in 3 steps",
+    s1t:"Download the APK", s1:"Tap the “Download” button at the top of this page.",
+    s2t:"Open the file", s2:"From the notification or the Downloads folder. Allow installation if Android asks.",
+    s3t:"Launch BCL", s3:"Share a link to BCL or paste it in the app, and you're set.",
+    acc_k:"Account", acc_h:"A BVM Pay account to find your Premium",
+    acc_p:"Sign in with the same e-mail and password on the site and in the app.",
+    acc_btn:"Sign in / Create an account",
+    priv:"Privacy", terms:"Terms",
+    foot:"All rights reserved.", back:"← Back to BVM Pay home"
+  }
+};
+
+function setLang(l){
+  if(!T[l]) l = "fr";
+  try{ localStorage.setItem("bvm_lang", l); }catch(e){}
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(function(el){
+    var k = el.getAttribute("data-i");
+    if(T[l][k] !== undefined) el.textContent = T[l][k];
+  });
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-lang") === l);
+  });
+}
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
+var saved = null;
+try{ saved = localStorage.getItem("bvm_lang"); }catch(e){}
+var nav = (navigator.language || "fr").slice(0,2).toLowerCase();
+setLang(saved || (T[nav] ? nav : "fr"));
+document.getElementById("y").textContent = new Date().getFullYear();
+
+/* Captures d'écran : la section n'apparaît que si shots/bcl-1.jpg ... existent */
+(function(){
+  var box = document.getElementById("shotlist"), sec = document.getElementById("shots"), n = 0;
+  for(var i = 1; i <= 6; i++){
+    (function(i){
+      var im = new Image();
+      im.alt = "BCL Downloader " + i;
+      im.loading = "lazy";
+      im.onload = function(){
+        var after = null, kids = box.children;
+        for(var k = 0; k < kids.length; k++){ if(+kids[k].getAttribute("data-n") > i){ after = kids[k]; break; } }
+        im.setAttribute("data-n", i);
+        box.insertBefore(im, after);
+        sec.style.display = "block";
+      };
+      im.src = "shots/bcl-" + i + ".jpg";
+    })(i);
+  }
+})();
+</script>
+</body>
+</html>
