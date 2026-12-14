@@ -38,6 +38,13 @@
   .hint{color:var(--muted);font-size:13px;margin-top:6px}
   .hide{display:none}
   .who{text-align:center;font-size:18px;margin:14px 0 4px;font-weight:700;word-break:break-all}
+  .prem{margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg2);text-align:center}
+  .prem-t{font-weight:700;font-size:15px;margin-bottom:8px}
+  .prem-s{font-size:15.5px;min-height:22px}
+  .prem-s.on{color:var(--ok);font-weight:700}
+  .prem-s.off{color:var(--muted)}
+  .prem-a{display:block;text-decoration:none;text-align:center}
+  .prem-a.hide{display:none}
   .note{color:var(--muted);text-align:center;font-size:14px;margin-top:20px}
 </style>
 </head>
@@ -119,7 +126,11 @@
     <div class="who" id="who"></div>
     <p class="sub" data-i="logged"></p>
     <button class="btn ghost" id="logout" data-i="logout"></button>
-    <p class="note" data-i="soon"></p>
+    <div class="prem" id="prem">
+      <div class="prem-t" data-i="prem_t"></div>
+      <div class="prem-s" id="premS"></div>
+      <a class="btn ghost prem-a hide" id="premBuy" href="bcl.html" data-i="prem_buy"></a>
+    </div>
   </div>
 </div>
 
@@ -134,7 +145,7 @@ var EP = {
 };
 
 var T = {
- fr:{back:"← Accueil",t_login:"Se connecter",sub:"Un seul compte pour toutes les apps BVM Pay.",tab_login:"Connexion",tab_reg:"Créer un compte",
+ fr:{prem_t:"Mon Premium BCL",prem_load:"Vérification…",prem_on:"✓ Premium actif",prem_until:"jusqu'au",prem_off:"Aucun Premium actif sur ce compte.",prem_err:"Impossible de vérifier le Premium pour le moment.",prem_buy:"Voir les offres Premium", back:"← Accueil",t_login:"Se connecter",sub:"Un seul compte pour toutes les apps BVM Pay.",tab_login:"Connexion",tab_reg:"Créer un compte",
   email:"E-mail",pass:"Mot de passe",btn_login:"Se connecter",forgot:"Mot de passe oublié ?",
   first:"Prénom",last:"Nom",birth:"Date de naissance",addr:"Adresse",phone:"Téléphone",pass_hint:"Au moins 10 caractères.",btn_reg:"Créer mon compte",
   t_forgot:"Mot de passe oublié",forgot_sub:"Nous envoyons un code à 6 chiffres à votre e-mail.",btn_code:"Envoyer le code",
@@ -143,7 +154,7 @@ var T = {
   w_wait:"Un instant… (le serveur peut mettre jusqu'à une minute à se réveiller)",
   e_net:"Impossible de joindre le serveur. Réessayez dans un instant.",e_gen:"Une erreur est survenue.",
   ok_reg:"Compte créé ! Vous pouvez vous connecter.",ok_code:"Code envoyé. Vérifiez votre e-mail.",ok_reset:"Mot de passe changé. Connectez-vous."},
- ht:{back:"← Akèy",t_login:"Konekte",sub:"Yon sèl kont pou tout aplikasyon BVM Pay yo.",tab_login:"Konekte",tab_reg:"Kreye yon kont",
+ ht:{prem_t:"Premium BCL mwen",prem_load:"N ap verifye…",prem_on:"✓ Premium aktif",prem_until:"jiska",prem_off:"Pa gen Premium aktif sou kont sa a.",prem_err:"Pa ka verifye Premium nan moman an.",prem_buy:"Gade ofr Premium yo", back:"← Akèy",t_login:"Konekte",sub:"Yon sèl kont pou tout aplikasyon BVM Pay yo.",tab_login:"Konekte",tab_reg:"Kreye yon kont",
   email:"Imèl",pass:"Modpas",btn_login:"Konekte",forgot:"Ou bliye modpas ou?",
   first:"Prenom",last:"Non",birth:"Dat nesans",addr:"Adrès",phone:"Telefòn",pass_hint:"Omwen 10 karaktè.",btn_reg:"Kreye kont mwen",
   t_forgot:"Modpas bliye",forgot_sub:"N ap voye yon kòd 6 chif sou imèl ou.",btn_code:"Voye kòd la",
@@ -152,7 +163,7 @@ var T = {
   w_wait:"Yon moman… (sèvè a ka pran jiska yon minit pou reveye)",
   e_net:"Pa ka rive sou sèvè a. Eseye ankò talè.",e_gen:"Yon erè rive.",
   ok_reg:"Kont lan kreye! Ou ka konekte kounya.",ok_code:"Kòd la voye. Gade imèl ou.",ok_reset:"Modpas la chanje. Konekte."},
- en:{back:"← Home",t_login:"Sign in",sub:"One account for all BVM Pay apps.",tab_login:"Sign in",tab_reg:"Create account",
+ en:{prem_t:"My BCL Premium",prem_load:"Checking…",prem_on:"✓ Premium active",prem_until:"until",prem_off:"No active Premium on this account.",prem_err:"Can't check Premium right now.",prem_buy:"See Premium plans", back:"← Home",t_login:"Sign in",sub:"One account for all BVM Pay apps.",tab_login:"Sign in",tab_reg:"Create account",
   email:"Email",pass:"Password",btn_login:"Sign in",forgot:"Forgot your password?",
   first:"First name",last:"Last name",birth:"Date of birth",addr:"Address",phone:"Phone",pass_hint:"At least 10 characters.",btn_reg:"Create my account",
   t_forgot:"Forgot password",forgot_sub:"We email you a 6-digit code.",btn_code:"Send code",
@@ -172,6 +183,7 @@ function setLang(l){
   document.documentElement.lang = l;
   document.querySelectorAll("[data-i]").forEach(function(el){ var k=el.getAttribute("data-i"); if(T[l][k]!==undefined) el.textContent=T[l][k]; });
   document.querySelectorAll(".lang button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-lang")===l); });
+  var ss = getSession(); if(ss && $("user") && !$("user").classList.contains("hide")) loadPremium(ss.t);
 }
 document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); }); });
 
@@ -196,7 +208,33 @@ function render(){
   var s = getSession();
   $("guest").classList.toggle("hide", !!s);
   $("user").classList.toggle("hide", !s);
-  if(s) $("who").textContent = s.e;
+  if(s){ $("who").textContent = s.e; loadPremium(s.t); }
+}
+
+/* Premium du compte : lit /v1/me/premium-status (plan + date seulement, jamais de code) */
+function fmtDate(d){
+  d = String(d||"");
+  var m = d.match(/^(\d{4})-?(\d{2})-?(\d{2})$/);
+  return m ? m[3]+"/"+m[2]+"/"+m[1] : d;
+}
+function loadPremium(token){
+  var el = $("premS"), buy = $("premBuy");
+  el.className = "prem-s off"; el.textContent = tr("prem_load"); buy.classList.add("hide");
+  fetch(API + "/v1/me/premium-status", {headers:{"Authorization":"Bearer "+token}})
+    .then(function(r){
+      if(r.status === 401){ clearSession(); render(); throw "auth"; }
+      if(!r.ok) throw 0;
+      return r.json();
+    })
+    .then(function(d){
+      if(d && d.premium){
+        el.className = "prem-s on";
+        el.textContent = tr("prem_on") + " " + tr("prem_until") + " " + fmtDate(d.expires_on);
+      } else {
+        el.className = "prem-s off"; el.textContent = tr("prem_off"); buy.classList.remove("hide");
+      }
+    })
+    .catch(function(e){ if(e==="auth") return; el.className = "prem-s off"; el.textContent = tr("prem_err"); });
 }
 
 /* onglets connexion / inscription */
