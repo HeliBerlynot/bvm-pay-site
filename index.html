@@ -288,13 +288,14 @@ var T = {
   }
 };
 
+var BCLV = "1.8"; /* valeur de secours ; remplacée automatiquement par version.json */
 function setLang(l){
   if(!T[l]) l = "fr";
   try{ localStorage.setItem("bvm_lang", l); }catch(e){}
   document.documentElement.lang = l;
   document.querySelectorAll("[data-i]").forEach(function(el){
     var k = el.getAttribute("data-i");
-    if(T[l][k] !== undefined) el.textContent = T[l][k];
+    if(T[l][k] !== undefined) el.textContent = (k === "tag_ver") ? T[l][k].replace("1.8", BCLV) : T[l][k];
   });
   document.querySelectorAll(".lang button").forEach(function(b){
     b.classList.toggle("on", b.getAttribute("data-lang") === l);
@@ -307,6 +308,20 @@ var saved = null;
 try{ saved = localStorage.getItem("bvm_lang"); }catch(e){}
 var nav = (navigator.language || "fr").slice(0,2).toLowerCase();
 setLang(saved || (T[nav] ? nav : "fr"));
+/* Version automatique : lit version.json du dépôt des releases (si échec, on garde la valeur de secours) */
+(function(){
+  function ok(v){ return v && /^[0-9][0-9A-Za-z.\-]{0,12}$/.test(v); }
+  function apply(v){ if(ok(v) && v !== BCLV){ BCLV = v; setLang(document.documentElement.lang); } }
+  fetch("https://raw.githubusercontent.com/HeliBerlynot/BCL-Downloader-releases/main/version.json", {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){ apply(String(j.versionName || "")); })
+    .catch(function(){
+      fetch("https://api.github.com/repos/HeliBerlynot/BCL-Downloader-releases/releases/latest")
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(j){ apply(String(j.tag_name || "").replace(/^v/i, "")); })
+        .catch(function(){});
+    });
+})();
 document.getElementById("y").textContent = new Date().getFullYear();
 </script>
 </body>
