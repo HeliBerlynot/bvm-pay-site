@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BVM Pay — Vos apps, vos paiements, un seul endroit</title>
-<meta name="description" content="BVM Pay : toutes nos applications au même endroit. Téléchargez BCL Downloader et payez votre Premium avec MonCash, NatCash ou PayPal.">
+<meta name="description" content="BVM Pay : toutes nos applications au même endroit. Téléchargez BCL Downloader et payez votre Premium par PayPal, MonCash, NatCash ou carte.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BVM Pay — Toutes vos apps, un seul endroit">
-<meta property="og:description" content="Téléchargez BCL Downloader et nos prochaines applications. Paiement MonCash, NatCash ou PayPal.">
+<meta property="og:description" content="Téléchargez BCL Downloader et nos prochaines applications. Paiement par PayPal, MonCash, NatCash ou carte.">
 <meta property="og:image" content="https://heliberlynot.github.io/bvm-pay-site/bvmpay-poster.jpg">
 <meta name="theme-color" content="#0b1026">
 <style>
@@ -39,8 +39,10 @@
   .hero{position:relative;overflow:hidden;text-align:center;padding:44px 0 56px;
     background:radial-gradient(1000px 500px at 50% -10%,rgba(139,92,246,.35),transparent 60%),var(--bg)}
   .vid{width:min(420px,86%);margin:0 auto 22px;border-radius:28px;overflow:hidden;
-    box-shadow:0 0 0 1px rgba(139,92,246,.4),0 20px 70px rgba(59,130,246,.35);background:#0e1430;aspect-ratio:1/1}
-  .vid video,.vid img{width:100%;height:100%;object-fit:cover;display:block}
+    box-shadow:0 0 0 1px rgba(167,139,250,.75),0 0 60px rgba(139,92,246,.45),0 20px 70px rgba(59,130,246,.35);
+    background:radial-gradient(circle at 50% 45%,#2a2370,#141a44 70%);aspect-ratio:1/1}
+  /* le logo de la vidéo est sombre : on l'éclaircit pour qu'il ressorte sur le fond foncé */
+  .vid video,.vid img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(1.45) contrast(1.12) saturate(1.2)}
   h1{font-size:clamp(28px,6vw,46px);line-height:1.12;font-weight:800;max-width:760px;margin:0 auto 14px}
   h1 span{background:linear-gradient(90deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
   .sub{color:var(--muted);font-size:clamp(16px,2.6vw,19px);max-width:620px;margin:0 auto 26px}
@@ -263,7 +265,7 @@ var T = {
   fr:{
     nav_apps:"Applications", nav_dl:"Télécharger", nav_pay:"Paiement", nav_account:"Mon compte", nav_contact:"Contact",
     h1a:"Toutes vos apps.", h1b:"Un seul endroit.",
-    sub:"BVM Pay réunit nos applications Android. Téléchargez BCL Downloader dès maintenant et payez votre Premium avec MonCash, NatCash ou PayPal.",
+    sub:"BVM Pay réunit nos applications Android. Téléchargez BCL Downloader dès maintenant et payez votre Premium par PayPal, MonCash, NatCash ou carte Visa / Mastercard.",
     cta1:"Voir les applications", cta2:"Télécharger BCL",
     apps_k:"Applications", apps_h:"Nos applications",
     apps_p:"Chaque application est distribuée directement ici, en dehors du Play Store. Le fichier APK officiel est signé : un fichier modifié ne peut pas remplacer la version installée.",
@@ -282,12 +284,12 @@ var T = {
     s2t:"Ouvrez le fichier", s2:"Depuis la notification ou le dossier Téléchargements. Autorisez l'installation si Android le demande.",
     s3t:"Lancez l'application", s3:"Partagez un lien vers BCL ou collez-le dans l'application, et c'est parti.",
     pay_k:"Paiement", pay_h:"Comment payer votre Premium",
-    pay_p:"Le paiement se fait depuis l'application. Chaque paiement est vérifié avant l'activation de votre Premium.",
+    pay_p:"Payez par PayPal, MonCash, NatCash ou carte Visa / Mastercard, directement depuis l'application. Chaque paiement est vérifié avant l'activation de votre Premium.",
     pm1:"Paiement mobile Digicel, depuis Haïti.", pm2:"Paiement mobile Natcom, depuis Haïti.", pm3t:"PayPal ou carte", pm3:"Paiement en ligne sécurisé, avec un compte PayPal ou une carte Visa / Mastercard.",
     how_h:"Étape par étape",
     p1t:"Choisissez votre formule", p1:"Dans l'onglet Premium de l'application : semaine, mois ou année.",
-    p2t:"Choisissez le moyen de paiement", p2:"MonCash, NatCash ou PayPal. Les instructions de paiement s'affichent dans l'application.",
-    p3t:"Confirmez le paiement", p3:"Avec MonCash ou NatCash, entrez dans l'application le numéro de transaction et le numéro de téléphone qui a payé. Avec PayPal, la confirmation est automatique.",
+    p2t:"Choisissez le moyen de paiement", p2:"PayPal, MonCash, NatCash ou carte Visa / Mastercard. Les instructions de paiement s'affichent dans l'application.",
+    p3t:"Confirmez le paiement", p3:"Avec MonCash ou NatCash, entrez dans l'application le numéro de transaction et le numéro de téléphone qui a payé. Avec PayPal ou la carte, la confirmation est automatique.",
     p4t:"Votre Premium s'active", p4:"Après vérification du paiement, Premium s'active sur votre appareil.",
     pay_note:"Pour votre sécurité, payez uniquement depuis l'application.", pay_prices:"Voir les prix", pay_priv:"Vos données de paiement",
     acc_k:"Compte", acc_h:"Un seul compte pour toutes les apps",
@@ -302,7 +304,7 @@ var T = {
   ht:{
     nav_apps:"Aplikasyon", nav_dl:"Telechaje", nav_pay:"Peman", nav_account:"Kont mwen", nav_contact:"Kontak",
     h1a:"Tout aplikasyon w yo.", h1b:"Yon sèl kote.",
-    sub:"BVM Pay rasanble aplikasyon Android nou yo. Telechaje BCL Downloader kounye a epi peye Premium ou ak MonCash, NatCash oswa PayPal.",
+    sub:"BVM Pay rasanble aplikasyon Android nou yo. Telechaje BCL Downloader kounye a epi peye Premium ou ak PayPal, MonCash, NatCash oswa kat Visa / Mastercard.",
     cta1:"Gade aplikasyon yo", cta2:"Telechaje BCL",
     apps_k:"Aplikasyon", apps_h:"Aplikasyon nou yo",
     apps_p:"Chak aplikasyon distribye dirèkteman isit la, deyò Play Store. APK ofisyèl la siyen: yon fichye modifye pa ka ranplase vèsyon ki enstale a.",
@@ -321,12 +323,12 @@ var T = {
     s2t:"Ouvri fichye a", s2:"Depi notifikasyon an oswa dosye Téléchargements. Otorize enstalasyon an si Android mande l.",
     s3t:"Lanse aplikasyon an", s3:"Pataje yon lyen nan BCL oswa kole l nan aplikasyon an, epi ale.",
     pay_k:"Peman", pay_h:"Kijan pou peye Premium ou",
-    pay_p:"Ou peye nan aplikasyon an. Nou verifye chak peman anvan Premium ou aktive.",
+    pay_p:"Peye ak PayPal, MonCash, NatCash oswa kat Visa / Mastercard, dirèkteman nan aplikasyon an. Nou verifye chak peman anvan Premium ou aktive.",
     pm1:"Peman mobil Digicel, depi Ayiti.", pm2:"Peman mobil Natcom, depi Ayiti.", pm3t:"PayPal oswa kat", pm3:"Peman sou entènèt ki an sekirite, ak yon kont PayPal oswa yon kat Visa / Mastercard.",
     how_h:"Etap pa etap",
     p1t:"Chwazi fòmil ou", p1:"Nan onglè Premium aplikasyon an: semèn, mwa oswa ane.",
-    p2t:"Chwazi mwayen peman an", p2:"MonCash, NatCash oswa PayPal. Enstriksyon peman yo parèt nan aplikasyon an.",
-    p3t:"Konfime peman an", p3:"Ak MonCash oswa NatCash, antre nan aplikasyon an nimewo tranzaksyon an ak nimewo telefòn ki peye a. Ak PayPal, konfimasyon an otomatik.",
+    p2t:"Chwazi mwayen peman an", p2:"PayPal, MonCash, NatCash oswa kat Visa / Mastercard. Enstriksyon peman yo parèt nan aplikasyon an.",
+    p3t:"Konfime peman an", p3:"Ak MonCash oswa NatCash, antre nan aplikasyon an nimewo tranzaksyon an ak nimewo telefòn ki peye a. Ak PayPal oswa kat la, konfimasyon an otomatik.",
     p4t:"Premium ou aktive", p4:"Apre nou verifye peman an, Premium aktive sou aparèy ou.",
     pay_note:"Pou sekirite w, peye sèlman nan aplikasyon an.", pay_prices:"Gade pri yo", pay_priv:"Done peman ou yo",
     acc_k:"Kont", acc_h:"Yon sèl kont pou tout aplikasyon yo",
@@ -341,7 +343,7 @@ var T = {
   en:{
     nav_apps:"Apps", nav_dl:"Download", nav_pay:"Payment", nav_account:"My account", nav_contact:"Contact",
     h1a:"All your apps.", h1b:"One place.",
-    sub:"BVM Pay brings our Android apps together. Download BCL Downloader now and pay for Premium with MonCash, NatCash or PayPal.",
+    sub:"BVM Pay brings our Android apps together. Download BCL Downloader now and pay for Premium with PayPal, MonCash, NatCash or a Visa / Mastercard card.",
     cta1:"See the apps", cta2:"Download BCL",
     apps_k:"Apps", apps_h:"Our apps",
     apps_p:"Each app is distributed directly here, outside the Play Store. The official APK is signed: a modified file cannot replace the installed version.",
@@ -360,12 +362,12 @@ var T = {
     s2t:"Open the file", s2:"From the notification or the Downloads folder. Allow installation if Android asks.",
     s3t:"Launch the app", s3:"Share a link to BCL or paste it in the app, and you're set.",
     pay_k:"Payment", pay_h:"How to pay for Premium",
-    pay_p:"You pay from the app. Every payment is checked before your Premium is activated.",
+    pay_p:"Pay with PayPal, MonCash, NatCash or a Visa / Mastercard card, right from the app. Every payment is checked before your Premium is activated.",
     pm1:"Digicel mobile payment, from Haiti.", pm2:"Natcom mobile payment, from Haiti.", pm3t:"PayPal or card", pm3:"Secure online payment, with a PayPal account or a Visa / Mastercard card.",
     how_h:"Step by step",
     p1t:"Choose your plan", p1:"In the app's Premium tab: week, month or year.",
-    p2t:"Choose how to pay", p2:"MonCash, NatCash or PayPal. Payment instructions are shown in the app.",
-    p3t:"Confirm the payment", p3:"With MonCash or NatCash, enter the transaction number and the phone number that paid in the app. With PayPal, confirmation is automatic.",
+    p2t:"Choose how to pay", p2:"PayPal, MonCash, NatCash or a Visa / Mastercard card. Payment instructions are shown in the app.",
+    p3t:"Confirm the payment", p3:"With MonCash or NatCash, enter the transaction number and the phone number that paid in the app. With PayPal or a card, confirmation is automatic.",
     p4t:"Your Premium activates", p4:"Once the payment is checked, Premium activates on your device.",
     pay_note:"For your safety, only pay from the app.", pay_prices:"See prices", pay_priv:"Your payment data",
     acc_k:"Account", acc_h:"One account for all apps",
