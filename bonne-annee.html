@@ -98,6 +98,7 @@
   <div class="card" id="result">
     <h2 id="t_ready"></h2>
     <video id="vid" controls playsinline></video>
+    <p class="tip" id="info" style="color:#9aa7d1;margin:0 0 6px"></p>
     <p class="tip" id="tip"></p>
     <div class="row">
       <button class="btn" id="dlv" type="button"></button>
@@ -110,7 +111,7 @@
 <script>
 (function(){
 "use strict";
-var DW=1080,DH=1920,PW=720,PH=1280,K=PW/DW,DUR=23,DX0=-244;
+var DW=1080,DH=1920,PW=720,PH=1280,K=PW/DW,DUR=30,DX0=-244;
 var cv=document.getElementById('cv'),ctx;
 var $=function(id){return document.getElementById(id)};
 var now=new Date();
@@ -126,27 +127,27 @@ var T={
   h1:'1. Ton prénom ou ton nom',nameP:'Ex : Marie',h2:'2. Tes 3 photos',pickAll:'📷 Choisir mes 3 photos',slot:'Photo',
   h3:'3. Tes 3 voeux (tu peux les changer)',play:'▶ Voir l\u2019animation',mk:'🎬 Créer la vidéo',png:'🖼 Image finale (PNG)',
   need:'Ajoute ton nom et tes 3 photos pour créer la vidéo.',ok:'Tout est prêt : crée ta vidéo !',
-  rec:'⏺ Enregistrement en cours… ne ferme pas cette page (environ 25 secondes).',ready:'✅ Ta vidéo est prête !',dlv:'⬇ Télécharger la vidéo',sh:'📤 Partager',
+  rec:'⏺ Enregistrement en cours… ne ferme pas cette page (environ 30 secondes).',ready:'✅ Ta vidéo est prête !',dlv:'⬇ Télécharger la vidéo',sh:'📤 Partager',
   nosup:'Ton navigateur ne peut pas enregistrer la vidéo. Utilise Chrome, ou télécharge l\u2019image finale.',
-  priv:'🔒 Tes photos restent sur ton appareil : elles ne sont envoyées nulle part.',back:'← Retour au site',fn:'voeux',tip:'📱 Statut WhatsApp : touche « Partager », choisis WhatsApp, puis « Mon statut ». Ou télécharge, ouvre WhatsApp > Statut > + et choisis la vidéo.',tipw:'⚠️ Ton navigateur a fait un fichier WebM : WhatsApp peut le refuser. Ouvre cette page dans Chrome (Android) ou Safari (iPhone) pour une vidéo MP4.'},
+  priv:'🔒 Tes photos restent sur ton appareil : elles ne sont envoyées nulle part.',back:'← Retour au site',fn:'voeux',fin:'Que '+YEAR+' t\u2019apporte tout le bonheur du monde.',verr:'⚠️ Ce navigateur ne peut pas lire la vidéo. Ouvre getbvmpay.com/bonne-annee.html dans Chrome et refais la vidéo.',empty:'Vidéo vide : ouvre cette page dans Chrome (pas dans une aperçu) et réessaie.',tip:'📱 Statut WhatsApp : touche « Partager », choisis WhatsApp, puis « Mon statut ». Ou télécharge, ouvre WhatsApp > Statut > + et choisis la vidéo.',tipw:'⚠️ Ton navigateur a fait un fichier WebM : WhatsApp peut le refuser. Ouvre cette page dans Chrome (Android) ou Safari (iPhone) pour une vidéo MP4.'},
  ht:{hello:'Bòn ane',pour:'Pou',ph:'Non w',foot:'Fè videyo gratis pa w sou',lbl:'3 pawòl bèl pou '+YEAR,
   p:[['Ke lavi w plen lajwa ak limyè.','Ke nouvo chapit sa a pote bonè pou ou.','Ke chak jou nan ane '+YEAR+' la ba ou yon rezon pou w souri.','Ke lajwa frape nan pòt ou chak jou.','Ke kè w lejè e souri w sensè.','Ke limyè gide chak pa w.'],['Ke lasante ak lapè akonpaye w chak jou.','Ke Bondye kenbe w nan bon sante ak anpè.','Ke fanmi w ini, kè kontan e pwoteje.','Ke kalm ak trankilite ranpli kay ou.','Ke kò w fò e lespri w trankil.','Ke lanmou antoure lavi w tout ane a.'],['Ke tout rèv ou yo vin reyalite nan ane '+YEAR+' la.','Ke '+YEAR+' se ane pi bèl siksè w yo.','Ke efò w yo bay bèl fwi ane sa a.','Ke ou rive nan tout objektif ou yo, yon pa apre yon lòt.','Ke gwo pòt louvri devan w nan ane '+YEAR+' la.','Ke '+YEAR+' sipriz ou ak bèl benediksyon.']],
   title:'🎆 Videyo Bòn Ane w la',sub:'Yon liv ouvè, 3 foto w yo parèt epi 3 bèl pawòl ekri ak non w. Gratis, pou w pataje.',
   h1:'1. Non w oswa siyati w',nameP:'Pa egzanp : Mari',h2:'2. 3 foto w yo',pickAll:'📷 Chwazi 3 foto m yo',slot:'Foto',
   h3:'3. 3 bèl pawòl ou yo (ou ka chanje yo)',play:'▶ Gade animasyon an',mk:'🎬 Kreye videyo a',png:'🖼 Imaj final (PNG)',
   need:'Ajoute non w ak 3 foto w yo pou w kreye videyo a.',ok:'Tout bagay pare : kreye videyo a !',
-  rec:'⏺ Ap anrejistre… pa fèmen paj la (anviwon 25 segonn).',ready:'✅ Videyo w la pare !',dlv:'⬇ Telechaje videyo a',sh:'📤 Pataje',
+  rec:'⏺ Ap anrejistre… pa fèmen paj la (anviwon 30 segonn).',ready:'✅ Videyo w la pare !',dlv:'⬇ Telechaje videyo a',sh:'📤 Pataje',
   nosup:'Navigatè w pa ka anrejistre videyo a. Itilize Chrome, oswa telechaje imaj final la.',
-  priv:'🔒 Foto w yo rete sou aparèy ou : nou pa voye yo okenn kote.',back:'← Retounen sou sit la',fn:'bon-ane',tip:'📱 Estati WhatsApp : peze « Pataje », chwazi WhatsApp, apresa « Estati mwen ». Oswa telechaje l, louvri WhatsApp > Estati > + epi chwazi videyo a.',tipw:'⚠️ Navigatè w fè yon fichye WebM : WhatsApp ka refize l. Louvri paj la nan Chrome (Android) oswa Safari (iPhone) pou w jwenn yon videyo MP4.'},
+  priv:'🔒 Foto w yo rete sou aparèy ou : nou pa voye yo okenn kote.',back:'← Retounen sou sit la',fn:'bon-ane',fin:'Ke '+YEAR+' pote tout bonè nan lemonn pou ou.',verr:'⚠️ Navigatè sa a pa ka li videyo a. Louvri getbvmpay.com/bonne-annee.html nan Chrome epi refè videyo a.',empty:'Videyo a vid : louvri paj la nan Chrome (pa nan yon aperçu) epi eseye ankò.',tip:'📱 Estati WhatsApp : peze « Pataje », chwazi WhatsApp, apresa « Estati mwen ». Oswa telechaje l, louvri WhatsApp > Estati > + epi chwazi videyo a.',tipw:'⚠️ Navigatè w fè yon fichye WebM : WhatsApp ka refize l. Louvri paj la nan Chrome (Android) oswa Safari (iPhone) pou w jwenn yon videyo MP4.'},
  en:{hello:'Happy New Year',pour:'For',ph:'Your name',foot:'Make your free video at',lbl:'3 wishes for '+YEAR,
   p:[['May your life be filled with joy and light.','May this new chapter bring you happiness.','May every day of '+YEAR+' give you a reason to smile.','May joy knock on your door every single day.','May your heart be light and your smile sincere.','May light guide each of your steps.'],['May health and peace be with you every day.','May you stay healthy and at peace all year long.','May your family be united, happy and protected.','May calm and serenity fill your home.','May your body be strong and your mind at ease.','May love surround your life all year.'],['May all your dreams come true in '+YEAR+'.','May '+YEAR+' be the year of your greatest achievements.','May your efforts bear beautiful fruit this year.','May you reach every goal, one step at a time.','May big doors open in front of you in '+YEAR+'.','May '+YEAR+' surprise you with wonderful blessings.']],
   title:'🎆 Your New Year video',sub:'A book opens, your 3 photos appear and your 3 wishes are written with your name. Free to share.',
   h1:'1. Your first name or name',nameP:'Ex: Mary',h2:'2. Your 3 photos',pickAll:'📷 Choose my 3 photos',slot:'Photo',
   h3:'3. Your 3 wishes (you can change them)',play:'▶ Watch the animation',mk:'🎬 Create the video',png:'🖼 Final image (PNG)',
   need:'Add your name and your 3 photos to create the video.',ok:'All set: create your video!',
-  rec:'⏺ Recording… do not close this page (about 25 seconds).',ready:'✅ Your video is ready!',dlv:'⬇ Download the video',sh:'📤 Share',
+  rec:'⏺ Recording… do not close this page (about 30 seconds).',ready:'✅ Your video is ready!',dlv:'⬇ Download the video',sh:'📤 Share',
   nosup:'Your browser cannot record the video. Use Chrome, or download the final image.',
-  priv:'🔒 Your photos stay on your device: they are not uploaded anywhere.',back:'← Back to the site',fn:'new-year',tip:'📱 WhatsApp Status: tap "Share", pick WhatsApp, then "My status". Or download, open WhatsApp > Status > + and pick the video.',tipw:'⚠️ Your browser made a WebM file: WhatsApp may refuse it. Open this page in Chrome (Android) or Safari (iPhone) for an MP4 video.'}
+  priv:'🔒 Your photos stay on your device: they are not uploaded anywhere.',back:'← Back to the site',fn:'new-year',fin:'May '+YEAR+' bring you all the happiness in the world.',verr:'⚠️ This browser cannot play the video. Open getbvmpay.com/bonne-annee.html in Chrome and make it again.',empty:'Empty video: open this page in Chrome (not a preview) and try again.',tip:'📱 WhatsApp Status: tap "Share", pick WhatsApp, then "My status". Or download, open WhatsApp > Status > + and pick the video.',tipw:'⚠️ Your browser made a WebM file: WhatsApp may refuse it. Open this page in Chrome (Android) or Safari (iPhone) for an MP4 video.'}
 };
 var S={lang:'fr',name:'',imgs:[null,null,null],pick:[0,0,0]};
 var A={};        // images pré-rendues
@@ -339,9 +340,69 @@ function drawRibbon(a){
   ctx.restore();
 }
 
+/* ---------- finale + confetti ---------- */
+function finFace(){
+  var L=T[S.lang],nm=nameOf();
+  ctx.save();ctx.textAlign='center';
+  var one=fit(nm,940,SCRIPT,170,50);ctx.font=one+'px '+SCRIPT;
+  var gg=ctx.createLinearGradient(0,830,0,930);gg.addColorStop(0,'#fff3b8');gg.addColorStop(.55,'#f6c453');gg.addColorStop(1,'#c98a1b');
+  ctx.fillStyle=gg;ctx.shadowColor='rgba(255,200,80,.6)';ctx.shadowBlur=28;ctx.globalAlpha=S.name.trim()?1:.5;
+  ctx.fillText(nm,540,915);ctx.shadowBlur=0;ctx.globalAlpha=1;
+  ctx.strokeStyle='rgba(246,196,83,.85)';ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(300,965);ctx.lineTo(500,965);ctx.moveTo(580,965);ctx.lineTo(780,965);ctx.stroke();
+  ctx.fillStyle='#f6c453';ctx.beginPath();ctx.moveTo(540,951);ctx.lineTo(554,965);ctx.lineTo(540,979);ctx.lineTo(526,965);ctx.closePath();ctx.fill();
+  var ls=wrapText(L.fin,860,'italic 46px '+SERIF,2);
+  ctx.fillStyle='#f0d58a';ctx.font='italic 46px '+SERIF;
+  for(var i=0;i<ls.length;i++)ctx.fillText(ls[i],540,1040+i*60);
+  ctx.restore();
+}
+var CF=[],BF=[];
+(function(){
+  var r=rng(77),cols=['#f6c453','#ffe9a8','#ff7ab0','#6fe1ff','#b78cff','#ffffff'];
+  for(var i=0;i<44;i++)CF.push({x:r()*DW,y:r()*(DH+120),v:90+r()*140,sw:20+r()*40,ph:r()*6.28,s:6+r()*8,c:cols[i%6],rv:1+r()*4});
+  for(var b=0;b<2;b++)for(i=0;i<70;i++){var a=(-Math.PI/2)+(r()-.5)*2.1,sp=520+r()*820;
+    BF.push({b:b,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,s:7+r()*9,c:cols[i%6],rv:2+r()*8,ph:r()*6.28})}
+})();
+function confetti(t,tf){
+  var i,c,a;
+  ctx.save();
+  var fa=clamp01((t-.8)/1.5);
+  for(i=0;i<CF.length;i++){c=CF[i];
+    var y=((t*c.v+c.y)%(DH+120))-60,x=c.x+Math.sin(t*.9+c.ph)*c.sw;
+    ctx.globalAlpha=.75*fa;ctx.fillStyle=c.c;ctx.save();ctx.translate(x,y);ctx.rotate(t*c.rv+c.ph);ctx.scale(1,Math.abs(Math.sin(t*c.rv*.7+c.ph))*.8+.2);
+    ctx.fillRect(-c.s,-c.s*.5,c.s*2,c.s);ctx.restore()}
+  if(tf>0){
+    for(i=0;i<BF.length;i++){c=BF[i];var dt=tf-(c.b?3.6:.5);if(dt<0||dt>3.4)continue;
+      a=dt>2.4?1-(dt-2.4):1;
+      ctx.globalAlpha=a;ctx.fillStyle=c.c;ctx.save();
+      ctx.translate(540+c.vx*dt*.6,1380+c.vy*dt*.6+560*dt*dt);ctx.rotate(dt*c.rv+c.ph);ctx.scale(1,Math.abs(Math.sin(dt*c.rv))*.8+.2);
+      ctx.fillRect(-c.s,-c.s*.5,c.s*2,c.s);ctx.restore()}
+  }
+  ctx.restore();
+}
+function burst(t0,t,cx,cy){
+  var u=(t-t0)/1.0;if(u<0||u>1)return;
+  for(var i=0;i<16;i++){var an=i/16*6.283+i*.4,d=easeOut(u)*(180+(i%3)*50);spark(cx+Math.cos(an)*d,cy+Math.sin(an)*d*.8,10+(i%4)*3,1-u)}
+}
+function backOut(x){var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}
+function finale(t){
+  var tf=t-TF;if(tf<0)return;
+  var a=ease(clamp01((tf-.4)/.9));
+  if(a>0){ctx.save();ctx.globalAlpha=a;ctx.translate(0,30*(1-a));ctx.drawImage(A.fin,0,780);ctx.restore()}
+  var ang=[-7,0,7],cx=[285,540,795],cy=[1375,1345,1375];
+  for(var i=0;i<3;i++){
+    var u=clamp01((tf-1.0-i*.35)/.75);if(u<=0)continue;
+    var s=.6*backOut(u);ctx.save();ctx.globalAlpha=clamp01(u*2);
+    ctx.translate(cx[i],cy[i]+(1-u)*60);ctx.rotate(ang[i]*Math.PI/180);ctx.scale(s,s);
+    ctx.drawImage(A.pol[i],-240,-320);ctx.restore();
+  }
+}
+
 /* ---------- assets ---------- */
 function build(){
-  A.bg=mk(DW,DH);on(A.bg,function(){drawBackground();drawHead();drawFooter()});
+  A.bg=mk(DW,DH);on(A.bg,function(){drawBackground();drawFooter()});
+  A.head=mk(DW,700);on(A.head,function(){drawHead()});
+  A.fin=mk(DW,420);region(A.fin,0,780,finFace);
   A.cover=mk(540,860);region(A.cover,540,600,coverFace);
   A.rb=mk(540,860);region(A.rb,540,600,function(){halfBase(1)});
   A.lb=mk(540,860);region(A.lb,0,600,function(){halfBase(-1)});
@@ -352,20 +413,20 @@ function build(){
 }
 
 /* ---------- état animé ---------- */
-var T_OPEN0=2.2,T_OPEN1=3.9,F1=8.9,F2=15.1,FD=1.2;
+var T_OPEN0=3.0,T_OPEN1=4.7,F1=10.2,F2=16.8,FD=1.2,TF=23.6;
 function state(t){
   var s={};
   s.openP=ease(clamp01((t-T_OPEN0)/(T_OPEN1-T_OPEN0)));
   s.f1=ease(clamp01((t-F1)/FD));s.f2=ease(clamp01((t-F2)/FD));
-  if(t<F1){s.ri=0;s.ra=ease(clamp01((t-3.9)/.8))}
+  if(t<F1){s.ri=0;s.ra=ease(clamp01((t-T_OPEN1)/.8));s.t0=T_OPEN1}
   else if(t<F1+FD){s.ri=-1;s.ra=0}
-  else if(t<F2){s.ri=1;s.ra=ease(clamp01((t-(F1+FD))/.8))}
+  else if(t<F2){s.ri=1;s.ra=ease(clamp01((t-(F1+FD))/.8));s.t0=F1+FD}
   else if(t<F2+FD){s.ri=-1;s.ra=0}
-  else{s.ri=2;s.ra=ease(clamp01((t-(F2+FD))/.8))}
-  if(t<3.9){s.li=-1;s.lp=0}
-  else if(t<F1+FD){s.li=0;s.lp=clamp01((t-4.3)/3.2)}
-  else if(t<F2+FD){s.li=1;s.lp=clamp01((t-(F1+FD+.4))/3.2)}
-  else{s.li=2;s.lp=clamp01((t-(F2+FD+.4))/3.2)}
+  else{s.ri=2;s.ra=ease(clamp01((t-(F2+FD))/.8));s.t0=F2+FD}
+  if(t<T_OPEN1){s.li=-1;s.lp=0}
+  else if(t<F1+FD){s.li=0;s.lp=clamp01((t-(T_OPEN1+.4))/3.4)}
+  else if(t<F2+FD){s.li=1;s.lp=clamp01((t-(F1+FD+.4))/3.4)}
+  else{s.li=2;s.lp=clamp01((t-(F2+FD+.4))/3.4)}
   return s;
 }
 function leftText(i,prog,t){
@@ -398,7 +459,11 @@ function leaf(front,p){
 }
 function book(t){
   var s=state(t),dx=DX0*(1-s.openP);
-  ctx.save();ctx.translate(dx,105);
+  var ba=ease(clamp01((t-.8)/1.0))*(1-ease(clamp01((t-TF)/1.0)));
+  if(ba<.01)return;
+  var bs=1-.1*ease(clamp01((t-TF)/1.0))+.04*(1-ease(clamp01((t-.8)/1.0)));
+  ctx.save();ctx.globalAlpha=ba;ctx.translate(540,1105);ctx.scale(bs,bs);ctx.translate(-540,-1105);
+  ctx.translate(dx,105);
   // ombre au sol
   var sc=lerp(784,540,s.openP),sr=lerp(300,520,s.openP);
   ctx.save();ctx.translate(sc,1440);ctx.scale(1,.09);
@@ -407,7 +472,7 @@ function book(t){
   // moitié droite
   ctx.drawImage(A.rb,540,600);
   if(s.ri>=0&&s.ra>0){
-    ctx.save();ctx.globalAlpha=s.ra;ctx.translate(768,1010);var z=1.07-.07*s.ra;ctx.scale(z,z);ctx.translate(-768,-1010);
+    ctx.save();ctx.globalAlpha=s.ra;ctx.translate(768,1010);var z=1.07-.07*s.ra+.035*clamp01((t-s.t0)/6);ctx.scale(z,z);ctx.translate(-768,-1010);
     ctx.drawImage(A.pol[s.ri],768-240,1010-320);ctx.restore();
   }
   // moitié gauche
@@ -417,15 +482,20 @@ function book(t){
   if(t<T_OPEN1)leaf(A.cover,s.openP);
   else if(t>=F1&&t<F1+FD)leaf(A.rp[0],s.f1);
   else if(t>=F2&&t<F2+FD)leaf(A.rp[1],s.f2);
+  burst(T_OPEN0+.5,t,540,1000);burst(F1+.3,t,540,1000);burst(F2+.3,t,540,1000);
   ctx.restore();
 }
 function frame(c,k,t){
   on(c,function(){
     ctx.setTransform(k,0,0,k,0,0);
     ctx.drawImage(A.bg,0,0);
+    var hs=ease(clamp01(t/1.6));
+    ctx.save();ctx.globalAlpha=hs;ctx.translate(540,330);var hz=.82+.18*hs;ctx.scale(hz,hz);ctx.translate(-540,-330);ctx.drawImage(A.head,0,0);ctx.restore();
     fireworks(t);twinkles(t);
     book(t);
-    if(t>DUR-3){var a=clamp01((t-(DUR-3))/1.2);fireworks(t*1.9+2);}
+    finale(t);
+    if(t>TF){fireworks(t*1.9+2)}
+    confetti(t,t-TF);
   });
 }
 
@@ -445,7 +515,7 @@ function music(ac,outs,dur){
     c.forEach(function(f){note(f/2,bt,bar+.8,'sine',.10,.7)});
     for(var n=0;n<6;n++){var f=c[n%3]*(n>=3?2:1);note(f,bt+n*bar/6,1.3,'triangle',.16,.01)}
   }
-  [T_OPEN0,F1,F2].forEach(function(ft){note(1046.5,t0+ft,1.6,'sine',.13,.01);note(1318.5,t0+ft+.12,1.6,'sine',.10,.01);note(1568,t0+ft+.24,1.8,'sine',.09,.01)});
+  [T_OPEN0,F1,F2,TF].forEach(function(ft){note(1046.5,t0+ft,1.6,'sine',.13,.01);note(1318.5,t0+ft+.12,1.6,'sine',.10,.01);note(1568,t0+ft+.24,1.8,'sine',.09,.01)});
   return m;
 }
 
@@ -461,7 +531,8 @@ function play(withAudio,onEnd,extraOuts){
     if(!playing)return;
     var t=(performance.now()-st)/1000;
     if(t>=DUR){frame(cv,K,DUR);playing=false;if(ac){setTimeout(function(){try{ac.close()}catch(e){}},300)}audioCtx=null;if(onEnd)onEnd();return}
-    frame(cv,K,t);raf=requestAnimationFrame(loop);
+    try{frame(cv,K,t)}catch(e){showErr(e);return}
+    raf=requestAnimationFrame(loop);
   })();
 }
 function pickMime(){
@@ -488,10 +559,25 @@ function createVideo(){
     rec.onstop=function(){
       $('recBox').style.display='none';setButtons(true);
       var type=(rec.mimeType||mime||'video/webm').split(';')[0];
-      vidExt=type.indexOf('mp4')>=0?'mp4':'webm';
-      vidBlob=new Blob(chunks,{type:type});
-      var v=$('vid');if(v.dataset.u)URL.revokeObjectURL(v.dataset.u);var u=URL.createObjectURL(vidBlob);v.dataset.u=u;v.src=u;
-      $('tip').textContent=T[S.lang].tip+(vidExt==='webm'?' '+T[S.lang].tipw:'');$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth',block:'center'});
+      var raw=new Blob(chunks,{type:type});
+      var done=function(kind){
+        if(kind==='webm'){type='video/webm'}else if(kind==='mp4'){type='video/mp4'}
+        vidExt=type.indexOf('mp4')>=0?'mp4':'webm';
+        vidBlob=new Blob(chunks,{type:type});
+        var v=$('vid');if(v.dataset.u)URL.revokeObjectURL(v.dataset.u);var u=URL.createObjectURL(vidBlob);v.dataset.u=u;v.src=u;
+        $('info').textContent=vidExt.toUpperCase()+' · '+(vidBlob.size/1048576).toFixed(1)+' MB';
+        $('tip').textContent=T[S.lang].tip+(vidExt==='webm'?' '+T[S.lang].tipw:'');
+        $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth',block:'center'});
+      };
+      if(!raw.size){showErr(new Error(T[S.lang].empty));return}
+      if(raw.slice&&raw.slice(0,12).arrayBuffer){
+        raw.slice(0,12).arrayBuffer().then(function(ab){
+          var b=new Uint8Array(ab),k='';
+          if(b[0]===0x1A&&b[1]===0x45&&b[2]===0xDF&&b[3]===0xA3)k='webm';
+          else if(b[4]===0x66&&b[5]===0x74&&b[6]===0x79&&b[7]===0x70)k='mp4';
+          done(k);
+        },function(){done('')});
+      }else done('');
     };
     rec.start(250);
     return [dest];
@@ -519,7 +605,7 @@ function renderSlots(){
     (function(i){
       var b=document.createElement('button');b.type='button';b.className='slot'+(S.imgs[i]?' has':'');
       var tag=document.createElement('b');tag.textContent=(i+1);b.appendChild(tag);
-      if(S.imgs[i]){var im=document.createElement('img');im.src=S.imgs[i].src;im.alt='';b.appendChild(im)}
+      if(S.imgs[i]){var im=document.createElement('img');im.src=S.imgs[i].thumb;im.alt='';b.appendChild(im)}
       else{var sp=document.createElement('span');sp.textContent='+ '+T[S.lang].slot+' '+(i+1);b.appendChild(sp)}
       b.addEventListener('click',function(){S._slot=i;$('fOne').value='';$('fOne').click()});
       box.appendChild(b);
@@ -528,8 +614,18 @@ function renderSlots(){
 }
 function loadImg(file,cb){
   var u=URL.createObjectURL(file),im=new Image();
-  im.onload=function(){cb(im)};im.onerror=function(){URL.revokeObjectURL(u)};im.src=u;
+  im.onload=function(){
+    try{
+      var w=im.naturalWidth,h=im.naturalHeight,m=1100,sc=Math.min(1,m/Math.max(w,h));
+      var c=mk(Math.max(1,Math.round(w*sc)),Math.max(1,Math.round(h*sc)));
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      c.thumb=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(u);cb(c);
+    }catch(e){showErr(e)}
+  };
+  im.onerror=function(){URL.revokeObjectURL(u);showErr(new Error('Photo illisible (HEIC ?) / Foto pa ka li : '+(file.type||'?')))};
+  im.src=u;
 }
+function showErr(e){var b=$('recBox');b.textContent='⚠️ '+(e&&e.message?e.message:e);b.style.display='block';stopPlay();setButtons(true)}
 var timer=0;
 function rebuild(){
   clearTimeout(timer);timer=setTimeout(function(){
@@ -571,6 +667,7 @@ if(navigator.share&&navigator.canShare){
     if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:T[S.lang].hello+' '+YEAR,text:T[S.lang].hello+' '+YEAR+' ! getbvmpay.com'}).catch(function(){})}
   });
 }
+$('vid').addEventListener('error',function(){$('tip').textContent=T[S.lang].verr});
 texts();
 try{if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('60px "Great Vibes"'),document.fonts.load('600 40px "Dancing Script"')]).then(rebuild,function(){})}}catch(e){}
 window.__test={frame:function(t,k){var c=mk(DW*k,DH*k);frame(c,k,t);return c.toDataURL('image/jpeg',.9)},S:S,build:build};
