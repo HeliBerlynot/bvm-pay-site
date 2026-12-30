@@ -295,9 +295,19 @@ function typed(txt,prog){return txt.slice(0,Math.floor(txt.length*clamp01(prog)+
 
 /* ---------- photos, cadres ---------- */
 function spark(x,y,s,a){ctx.save();ctx.translate(x,y);ctx.globalAlpha=a;ctx.fillStyle='#fff7d6';ctx.beginPath();ctx.moveTo(0,-s);ctx.quadraticCurveTo(0,0,s,0);ctx.quadraticCurveTo(0,0,0,s);ctx.quadraticCurveTo(0,0,-s,0);ctx.quadraticCurveTo(0,0,0,-s);ctx.fill();ctx.restore()}
+// fond flou : calculé une seule fois par photo (réductions puis agrandissements, sans ctx.filter)
+function blurOf(im){
+  if(im.bl)return im.bl;
+  var r=im.height/im.width,c=im;
+  [320,80,20,40,80,160,320].forEach(function(s){var n=mk(s,Math.max(1,Math.round(s*r))),g=n.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(c,0,0,n.width,n.height);c=n});
+  im.bl=c;return c;
+}
+var MINVIS=.8; // si moins de 80 % de la photo reste visible, on la montre entière
 function drawPhotoInto(i,x,y,w,h,z,reveal){
   var im=S.imgs[i];ctx.save();ctx.beginPath();ctx.rect(x,y,w,h*(reveal==null?1:reveal));ctx.clip();z=z||1;
-  if(im){var iw=im.width,ih=im.height,sc=Math.max(w/iw,h/ih)*z,sw=w/sc,sh=h/sc;ctx.drawImage(im,(iw-sw)*.5,(ih-sh)*.28,sw,sh,x,y,w,h)}
+  if(im){var iw=im.width,ih=im.height,sc=Math.max(w/iw,h/ih)*z,sw=w/sc,sh=h/sc,ct=Math.min(w/iw,h/ih);
+    if(ct/Math.max(w/iw,h/ih)<MINVIS){var bl=blurOf(im),q=bl.width/iw;ctx.drawImage(bl,(iw-sw)*.5*q,(ih-sh)*.5*q,sw*q,sh*q,x,y,w,h);ctx.fillStyle='rgba(8,8,24,.28)';ctx.fillRect(x,y,w,h);ctx.drawImage(im,x+(w-iw*ct)/2,y+(h-ih*ct)/2,iw*ct,ih*ct)}
+    else ctx.drawImage(im,(iw-sw)*.5,(ih-sh)*.28,sw,sh,x,y,w,h)}
   else{
     var pg=ctx.createLinearGradient(0,y,0,y+h);pg.addColorStop(0,'#8c86b8');pg.addColorStop(1,'#5b5690');ctx.fillStyle=pg;ctx.fillRect(x,y,w,h);
     ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.arc(x+w/2,y+h*.38,w*.14,0,7);ctx.fill();
