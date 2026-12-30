@@ -223,11 +223,18 @@ function computeCaps(n){
 roll();timeline();
 
 /* ---------- dates ---------- */
-function ds2(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
 function parseDate(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?{y:+m[1],m:+m[2]-1,d:+m[3]}:null}
+// vraie date du calendrier, entre 1990 et aujourd'hui ; sinon null
+function okDate(s){var p=parseDate(s);if(!p||p.y<1990)return null;var d=new Date(p.y,p.m,p.d);return d.getFullYear()===p.y&&d.getMonth()===p.m&&d.getDate()===p.d&&d<=new Date()?s:null}
+// 20260815_143000, Screenshot_20260815, IMG-20260815-WA0001, 2026-08-15 at 14.30...
+function nameDate(n){
+  var re=/(^|\D)(\d{4})([-_.]?)(\d\d)\3(\d\d)(?=\D|$|\d{6}(?:\D|$))/g,m,r;n=String(n||'');
+  while((m=re.exec(n))){r=okDate(m[2]+'-'+m[4]+'-'+m[5]);if(r)return r;re.lastIndex=m.index+m[1].length+1}
+  return null;
+}
 function dateLabel(i){
   var p=parseDate(S.dates[i]);
-  if(!p){var t=new Date(SY,[0,2,4,5,7,8,9,10][i%8],[8,2,13,3,23,16,1,27][i%8]);p={y:t.getFullYear(),m:t.getMonth(),d:t.getDate()}}
+  if(!p)return null; // aucune date (EXIF, nom du fichier ou saisie) : on n'affiche rien
   return {day:String(p.d),mon:MON[S.lang][p.m]};
 }
 function exifDate(file,cb){
@@ -647,14 +654,15 @@ function sceneGreet(tl){
 function sceneScrap(i,tl){
   var d=TL.d,bg=BGL[i%8];ctx.drawImage(paper(bg),0,0,DW,DH);blobs(bg);
   (function(){var n=TL.n,gap=10,w=(960-(n-1)*gap)/n;for(var s=0;s<n;s++){var x=60+s*(w+gap);ctx.fillStyle='rgba(0,0,0,.16)';rr(x,70,w,8,4);ctx.fill();var f=s<i?1:s===i?clamp01(tl/d):0;if(f>0){ctx.fillStyle='rgba(20,20,20,.78)';rr(x,70,Math.max(8,w*f),8,4);ctx.fill()}}})();
-  var lab=dateLabel(ORD[i]),dayS=lab.day,monS=lab.mon,sz=150;
+  var lab=dateLabel(ORD[i]);
+  if(lab){var dayS=lab.day,monS=lab.mon,sz=150;
   ctx.save();ctx.translate(540,300+(1-easeOut(clamp01(tl/.45)))*40);ctx.rotate(-.03);
   ctx.globalAlpha=clamp01(tl/.3);
   ctx.font='700 '+sz+'px '+HAND;var w1=ctx.measureText(dayS).width,gap2=34,w2=ctx.measureText(monS).width,x0=-(w1+gap2+w2)/2;
   ctx.textAlign='left';ctx.fillStyle='#1d1d1d';ctx.fillText(dayS,x0,0);ctx.fillText(monS,x0+w1+gap2,0);
   ctx.globalAlpha=1;
   strokePts(pathEllipse(x0+w1/2,-sz*.34,w1/2+50,sz*.62,i*11+3,-.08),(tl-.2)/.5,8,'#d4302b');
-  ctx.restore();
+  ctx.restore();}
   var v=VAR[i%3],p=backOut(clamp01((tl-.08)/.55)),al=clamp01((tl-.02)/.25),fc=A.fr[i];
   if(fc){
     ctx.save();ctx.globalAlpha=al;ctx.translate(540,1030+(1-p)*70);ctx.rotate(ROT[i%3]*(.4+.6*p));var s=.9+.1*p;ctx.scale(s,s);
@@ -678,7 +686,8 @@ var STY=['s','s','c','s','n','s','c','n','s','c','s','n'];
 function sceneSlide(i,tl){var s=STY[i%STY.length];if(s==='c')sceneCinema(i,tl);else if(s==='n')sceneNight(i,tl);else sceneScrap(i,tl)}
 function progress(i,tl){var n=TL.n,d=TL.d,gap=10,w=(960-(n-1)*gap)/n;for(var s=0;s<n;s++){var x=60+s*(w+gap);ctx.fillStyle='rgba(255,255,255,.22)';rr(x,70,w,8,4);ctx.fill();var f=s<i?1:s===i?clamp01(tl/d):0;if(f>0){ctx.fillStyle='rgba(255,255,255,.92)';rr(x,70,Math.max(8,w*f),8,4);ctx.fill()}}}
 function goldDate(i,tl,y,sz){
-  var lab=dateLabel(ORD[i]),txt=lab.day+' '+lab.mon;ctx.save();ctx.textAlign='center';ctx.globalAlpha=clamp01(tl/.4);
+  var lab=dateLabel(ORD[i]);if(!lab)return;
+  var txt=lab.day+' '+lab.mon;ctx.save();ctx.textAlign='center';ctx.globalAlpha=clamp01(tl/.4);
   ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=18;ctx.font='700 '+sz+'px '+HAND;ctx.fillStyle=goldGrad(y-sz,y);ctx.fillText(txt,540,y+(1-easeOut(clamp01(tl/.5)))*30);
   ctx.shadowBlur=0;var w=ctx.measureText(txt).width;ctx.strokeStyle='rgba(246,214,140,.85)';ctx.lineWidth=2.5;var ww=clamp01((tl-.2)/.5)*(w/2+40);ctx.beginPath();ctx.moveTo(540-ww,y+34);ctx.lineTo(540+ww,y+34);ctx.stroke();ctx.restore();
 }
@@ -1095,8 +1104,7 @@ function addFiles(files){
     loadImg(f,function(c){
       if(!c){next();return}
       exifDate(f,function(ds){
-        if(!ds&&f.lastModified)ds=ds2(new Date(f.lastModified));
-        S.imgs.push(c);S.dates.push(ds||'');next();
+        S.imgs.push(c);S.dates.push(okDate(ds)||nameDate(f.name)||'');next();
       });
     });
   })();
