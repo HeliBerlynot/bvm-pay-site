@@ -965,7 +965,7 @@ function createVideo(){
   play(true,function(){setTimeout(function(){try{rec.stop()}catch(e){}},400)},function(ac){
     dest=ac.createMediaStreamDestination();
     dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});
-    var VBR=S.mode==='x'?1000000:(S.mode==='l'?1500000:2600000);try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:VBR}:{videoBitsPerSecond:VBR})}catch(e){rec=new MediaRecorder(stream)}
+    var VBR=S.mode==='x'?1500000:(S.mode==='l'?2500000:4000000);try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:VBR}:{videoBitsPerSecond:VBR})}catch(e){rec=new MediaRecorder(stream)}
     rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
     rec.onstop=function(){
       $('recBox').style.display='none';setButtons(true);
@@ -1031,7 +1031,7 @@ function loadImg(file,cb){
   var u=URL.createObjectURL(file),im=new Image();
   im.onload=function(){
     try{
-      var w=im.naturalWidth,h=im.naturalHeight,m=1100,sc=Math.min(1,m/Math.max(w,h));
+      var w=im.naturalWidth,h=im.naturalHeight,m=1600,sc=Math.min(1,m/Math.max(w,h));
       var c=mk(Math.max(1,Math.round(w*sc)),Math.max(1,Math.round(h*sc)));
       c.getContext('2d').drawImage(im,0,0,c.width,c.height);
       var t=mk(Math.round(c.width*Math.min(1,260/c.width)),Math.round(c.height*Math.min(1,260/c.width)));t.getContext('2d').drawImage(c,0,0,t.width,t.height);
