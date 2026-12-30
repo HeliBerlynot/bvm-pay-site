@@ -110,7 +110,6 @@
     <p class="tip" id="tip"></p>
     <div class="row">
       <button class="btn" id="dlv" type="button"></button>
-      <button class="btn alt" id="dlr" type="button" style="display:none">Télécharger version brute (test)</button>
       <button class="btn alt" id="shv" type="button" style="display:none"></button>
     </div>
   </div>
@@ -953,7 +952,7 @@ function pickMime(){
   if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return '';
   for(var i=0;i<c.length;i++){if(MediaRecorder.isTypeSupported(c[i]))return c[i]}return '';
 }
-var vidBlob=null,vidExt='mp4',rawBlob=null;
+var vidBlob=null,vidExt='mp4';
 function slug(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,24)||'moi'}
 function fname(ext){return T[S.lang].fn+'-'+SY+'-'+slug(S.name)+'.'+ext}
 function createVideo(){
@@ -971,7 +970,7 @@ function createVideo(){
     rec.onstop=function(){
       $('recBox').style.display='none';setButtons(true);
       var type=(rec.mimeType||mime||'video/webm').split(';')[0];
-      var raw=new Blob(chunks,{type:type});rawBlob=raw;
+      var raw=new Blob(chunks,{type:type});
       var done=function(kind){
         if(kind==='webm'){type='video/webm'}else if(kind==='mp4'){type='video/mp4'}
         vidExt=type.indexOf('mp4')>=0?'mp4':'webm';
@@ -1080,7 +1079,6 @@ $('dlv').addEventListener('click',function(){
   if(!vidBlob)return;var a=document.createElement('a');a.href=URL.createObjectURL(vidBlob);a.download=fname(vidExt);document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
 });
-$('dlr').addEventListener('click',function(){if(!rawBlob)return;var a=document.createElement('a');a.href=URL.createObjectURL(rawBlob);a.download='brut-'+fname(vidExt);document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)});
 if(navigator.share&&navigator.canShare){
   $('shv').style.display='block';
   $('shv').addEventListener('click',function(){
