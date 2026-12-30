@@ -33,6 +33,11 @@
   .langs{display:flex;gap:6px}
   .langs button{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
   .langs button.on{background:#1b2a5c;color:#fff;border-color:#3d57b8}
+  .card.pick{border:2px solid var(--gold)}
+  .card.pick h2{font-size:17px;line-height:1.45;text-align:center}
+  .langs.big{gap:10px}
+  .langs.big button{flex:1;min-width:0;min-height:58px;padding:10px 4px;border-width:2px;border-radius:14px;font-size:18px;font-weight:700;font-family:inherit;color:var(--txt)}
+  .langs.big button.on{background:linear-gradient(90deg,#1e90ff,#8a2be2);color:#fff;border-color:var(--gold)}
   h1{font-size:26px;line-height:1.2;margin:8px 0 6px}
   .sub{color:var(--mut);font-size:15px;line-height:1.5;margin:0 0 16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
@@ -74,6 +79,13 @@
   </div>
   <h1 id="t_title"></h1>
   <p class="sub" id="t_sub"></p>
+
+  <div class="card pick">
+    <h2><span lang="ht">Chwazi lang videyo a</span> / <span lang="fr">Choisis la langue</span> / <span lang="en">Choose your language</span></h2>
+    <div class="langs big">
+      <button type="button" data-l="ht" lang="ht">Kreyòl</button><button type="button" data-l="fr" lang="fr" class="on">Français</button><button type="button" data-l="en" lang="en">English</button>
+    </div>
+  </div>
 
   <div class="card">
     <h2 id="t_h1"></h2>
