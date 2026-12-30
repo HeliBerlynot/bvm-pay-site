@@ -38,6 +38,7 @@
   .langs.big{gap:10px}
   .langs.big button{flex:1;min-width:0;min-height:58px;padding:10px 4px;border-width:2px;border-radius:14px;font-size:18px;font-weight:700;font-family:inherit;color:var(--txt)}
   .langs.big button.on{background:linear-gradient(90deg,#1e90ff,#8a2be2);color:#fff;border-color:var(--gold)}
+  .langs button:disabled,#name:disabled,#dur:disabled,.slots :disabled{opacity:.5;cursor:not-allowed}
   h1{font-size:26px;line-height:1.2;margin:8px 0 6px}
   .sub{color:var(--mut);font-size:15px;line-height:1.5;margin:0 0 16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
@@ -152,6 +153,7 @@ var T={
   cnt:'photos',date:'Date',play:'▶ Voir l\u2019animation',mk:'🎬 Créer la vidéo',png:'🖼 Image finale (PNG)',
   need:'Ajoute ton nom et au moins 3 photos pour créer la vidéo.',ok:'Tout est prêt : crée ta vidéo !',
   rec:'⏺ Enregistrement en cours… ne ferme pas cette page (30 secondes à 1 min 30 selon ton choix).',ready:'✅ Ta vidéo est prête !',dlv:'⬇ Télécharger la vidéo',sh:'📤 Partager',
+  norec:'L’enregistrement n’a pas pu démarrer. Ferme les autres applis, recharge la page et réessaie, ou ouvre-la dans Chrome.',
   nosup:'Ton navigateur ne peut pas enregistrer la vidéo. Utilise Chrome, ou télécharge l\u2019image finale.',
   priv:'🔒 Tes photos restent sur ton appareil : elles ne sont envoyées nulle part.',back:'← Retour au site',fn:'souvenirs',
   p:['Que ta vie soit remplie de joie et de lumière.','Que ce nouveau chapitre t\u2019apporte du bonheur.','Que chaque jour de '+YEAR+' te donne une raison de sourire.','Que la joie frappe à ta porte tous les jours.','Que ton cœur soit léger et ton sourire sincère.','Que la lumière guide chacun de tes pas.','Que la santé et la paix t\u2019accompagnent chaque jour.','Que Dieu te garde en bonne santé et en paix.','Que ta famille soit unie, heureuse et protégée.','Que le calme et la sérénité remplissent ta maison.','Que ton corps soit fort et ton esprit tranquille.','Que l\u2019amour entoure ta vie toute l\u2019année.','Que tous tes rêves deviennent réalité en '+YEAR+'.','Que '+YEAR+' soit l\u2019année de tes plus belles réussites.','Que tes efforts portent de beaux fruits cette année.','Que tu atteignes tous tes objectifs, un pas après l\u2019autre.','Que de grandes portes s\u2019ouvrent devant toi en '+YEAR+'.','Que '+YEAR+' te surprenne avec de merveilleuses bénédictions.'],
@@ -167,6 +169,7 @@ p2:['Que chaque matin t’apporte une nouvelle raison d’espérer.','Que tes pr
   cnt:'foto',date:'Dat',play:'▶ Gade animasyon an',mk:'🎬 Kreye videyo a',png:'🖼 Imaj final (PNG)',
   need:'Ajoute non w ak omwen 3 foto pou w kreye videyo a.',ok:'Tout bagay pare : kreye videyo a !',
   rec:'⏺ Ap anrejistre… pa fèmen paj la (30 segonn a 1 minit 30 selon chwa w).',ready:'✅ Videyo w la pare !',dlv:'⬇ Telechaje videyo a',sh:'📤 Pataje',
+  norec:'Anrejistreman an pa ka kòmanse. Fèmen lòt aplikasyon yo, rafrechi paj la epi eseye ankò, oswa louvri l nan Chrome.',
   nosup:'Navigatè w pa ka anrejistre videyo a. Itilize Chrome, oswa telechaje imaj final la.',
   priv:'🔒 Foto w yo rete sou aparèy ou : nou pa voye yo okenn kote.',back:'← Retounen sou sit la',fn:'souvni',
   p:['Ke lavi w plen lajwa ak limyè.','Ke nouvo chapit sa a pote bonè pou ou.','Ke chak jou nan ane '+YEAR+' la ba ou yon rezon pou w souri.','Ke lajwa frape nan pòt ou chak jou.','Ke kè w lejè e souri w sensè.','Ke limyè gide chak pa w.','Ke lasante ak lapè akonpaye w chak jou.','Ke Bondye kenbe w an bòn sante ak kè poze.','Ke fanmi w ini, kè kontan e pwoteje.','Ke kalm ak trankilite ranpli kay ou.','Ke kò w fò e lespri w trankil.','Ke lanmou antoure lavi w tout ane a.','Ke tout rèv ou yo vin reyalite nan ane '+YEAR+' la.','Ke '+YEAR+' se ane pi bèl siksè w yo.','Ke efò w yo bay bèl fwi ane sa a.','Ke ou rive nan tout objektif ou yo, yon pa apre yon lòt.','Ke gwo pòt louvri devan w nan ane '+YEAR+' la.','Ke '+YEAR+' siprann ou ak bèl benediksyon.'],
@@ -182,6 +185,7 @@ p2:['Ke chak maten pote w yon nouvo rezon pou w espere.','Ke pwojè w yo pran vi
   cnt:'photos',date:'Date',play:'▶ Watch the animation',mk:'🎬 Create the video',png:'🖼 Final image (PNG)',
   need:'Add your name and at least 3 photos to create the video.',ok:'All set: create your video!',
   rec:'⏺ Recording… do not close this page (30 seconds to 1 min 30, depending on your choice).',ready:'✅ Your video is ready!',dlv:'⬇ Download the video',sh:'📤 Share',
+  norec:'Recording could not start. Close other apps, reload the page and try again, or open it in Chrome.',
   nosup:'Your browser cannot record the video. Use Chrome, or download the final image.',
   priv:'🔒 Your photos stay on your device: they are not uploaded anywhere.',back:'← Back to the site',fn:'memories',
   p:['May your life be filled with joy and light.','May this new chapter bring you happiness.','May every day of '+YEAR+' give you a reason to smile.','May joy knock on your door every single day.','May your heart be light and your smile sincere.','May light guide each of your steps.','May health and peace be with you every day.','May you stay healthy and at peace all year long.','May your family be united, happy and protected.','May calm and serenity fill your home.','May your body be strong and your mind at ease.','May love surround your life all year.','May all your dreams come true in '+YEAR+'.','May '+YEAR+' be the year of your greatest achievements.','May your efforts bear beautiful fruit this year.','May you reach every goal, one step at a time.','May big doors open in front of you in '+YEAR+'.','May '+YEAR+' surprise you with wonderful blessings.'],
@@ -1021,20 +1025,24 @@ function pickMime(){
 var vidBlob=null,vidExt='mp4';
 function slug(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,24)||'moi'}
 function fname(ext){return T[S.lang].fn+'-'+SY+'-'+slug(S.name)+'.'+ext}
+// pendant l'enregistrement : nom, langue, durée, photos et dates bloqués
+var REC=false;
+function lock(on){REC=on;var l=document.querySelectorAll('.langs button,#name,#dur,#pickAll,#slots button,#slots input');for(var i=0;i<l.length;i++)l[i].disabled=on}
 function createVideo(){
   var L=T[S.lang];
   if(!cv.captureStream||!window.MediaRecorder){alert(L.nosup);return}
   var mime=pickMime();
   $('recBox').textContent=L.rec;$('recBox').style.display='block';$('result').style.display='none';
-  setButtons(false);
+  if(timer||TL.n!==nEff()){clearTimeout(timer);timer=0;build()} // dernier changement pas encore appliqué
+  lock(true);setButtons(false);
   var chunks=[],rec=null,stream=cv.captureStream(30),dest=null;
-  play(true,function(){setTimeout(function(){try{rec.stop()}catch(e){}},400)},function(ac){
+  play(true,function(){setTimeout(function(){try{rec.stop()}catch(e){if(REC)showErr(new Error(L.norec))}},400)},function(ac){
     dest=ac.createMediaStreamDestination();
     dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});
     var VBR=S.mode==='x'?1500000:(S.mode==='l'?2500000:4000000);try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:VBR}:{videoBitsPerSecond:VBR})}catch(e){rec=new MediaRecorder(stream)}
     rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
     rec.onstop=function(){
-      $('recBox').style.display='none';setButtons(true);
+      $('recBox').style.display='none';lock(false);setButtons(true);
       var type=(rec.mimeType||mime||'video/webm').split(';')[0];
       var raw=new Blob(chunks,{type:type});
       var done=function(kind){
@@ -1066,6 +1074,7 @@ function createVideo(){
     rec.start(250);
     return [dest];
   });
+  if(REC&&(!rec||rec.state!=='recording'))showErr(new Error(L.norec)); // échec au démarrage : message immédiat
 }
 function setButtons(en){var rd=ready();$('mk').disabled=!en||!rd;$('png').disabled=!en||!rd;$('play').disabled=!en}
 function ready(){return S.name.trim().length>0&&S.imgs.length>=3}
@@ -1093,7 +1102,7 @@ function renderSlots(){
   });
   if(S.imgs.length<MAXN){var a=document.createElement('button');a.type='button';a.className='add';a.textContent='+';a.addEventListener('click',function(){$('fAll').value='';$('fAll').click()});box.appendChild(a)}
 }
-function showErr(e){var b=$('recBox');b.textContent='⚠️ '+(e&&e.message?e.message:e);b.style.display='block';stopPlay();setButtons(true)}
+function showErr(e){var b=$('recBox');b.textContent='⚠️ '+(e&&e.message?e.message:e);b.style.display='block';stopPlay();lock(false);setButtons(true)}
 function loadImg(file,cb){
   var u=URL.createObjectURL(file),im=new Image();
   im.onload=function(){
@@ -1116,13 +1125,13 @@ function addFiles(files){
     loadImg(f,function(c){
       if(!c){next();return}
       exifDate(f,function(ds){
-        S.imgs.push(c);S.dates.push(okDate(ds)||nameDate(f.name)||'');next();
+        (function put(){if(REC){setTimeout(put,300);return}S.imgs.push(c);S.dates.push(okDate(ds)||nameDate(f.name)||'');next()})();
       });
     });
   })();
 }
 var timer=0;
-function rebuild(){clearTimeout(timer);timer=setTimeout(function(){build();if(!playing)frame(cv,K,DUR);updateUI()},120)}
+function rebuild(){clearTimeout(timer);timer=setTimeout(function(){timer=0;build();if(!playing)frame(cv,K,DUR);updateUI()},120)}
 function texts(){
   var L=T[S.lang];document.documentElement.lang=S.lang;
   $('t_title').textContent=L.title;$('t_sub').textContent=L.sub;$('t_h1').textContent=L.h1;$('name').placeholder=L.nameP;
