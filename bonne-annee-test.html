@@ -94,7 +94,7 @@
     <div class="slots" id="slots"></div>
   </div>
 
-  <div class="prev"><canvas id="cv" width="1080" height="1920"></canvas></div>
+  <div class="prev"><canvas id="cv" width="720" height="1280"></canvas></div>
   <div class="hint" id="hint"></div>
   <div class="rec" id="recBox"></div>
   <div class="row">
@@ -119,7 +119,7 @@
 <script>
 (function(){
 "use strict";
-var DW=1080,DH=1920,PW=1080,PH=1920,K=PW/DW,MAXN=12,DUR=30;
+var DW=1080,DH=1920,PW=720,PH=1280,K=PW/DW,MAXN=12,DUR=30;
 var cv=document.getElementById('cv'),ctx;
 var $=function(id){return document.getElementById(id)};
 var now=new Date();
@@ -965,7 +965,7 @@ function createVideo(){
   play(true,function(){setTimeout(function(){try{rec.stop()}catch(e){}},400)},function(ac){
     dest=ac.createMediaStreamDestination();
     dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});
-    var VBR=S.mode==='x'?2000000:(S.mode==='l'?3000000:5000000);try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:VBR}:{videoBitsPerSecond:VBR})}catch(e){rec=new MediaRecorder(stream)}
+    var VBR=S.mode==='x'?1500000:(S.mode==='l'?2500000:4000000);try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:VBR}:{videoBitsPerSecond:VBR})}catch(e){rec=new MediaRecorder(stream)}
     rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
     rec.onstop=function(){
       $('recBox').style.display='none';setButtons(true);
